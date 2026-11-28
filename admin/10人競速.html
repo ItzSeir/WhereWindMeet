@@ -4980,6 +4980,26 @@ html[data-theme="light"]{--school-purple:#7042a8;--school-green:#087b53;--school
 :is(#playersModal .existing-role-chip,.role-chip,.picker-player-role,.batch-role-chip):is([data-job-family="裂石"],[data-job-family="烈石"],[data-job-family="破竹"],[data-job-family="牽絲"],[data-job-family="鳴金"]){color:var(--job-tone,var(--muted));border-color:color-mix(in srgb,var(--job-tone,var(--muted)) 38%,var(--line));background:color-mix(in srgb,var(--job-tone,var(--muted)) 12%,var(--surface2))}
 html[data-theme="light"] .profession-pill{color:color-mix(in srgb,var(--job-tone) 80%,#17233c)}
 </style>
+<style id="speed-player-name-layout-fix">
+/* Give the identity column priority. All names use the same first line;
+   profession and status badges wrap separately below, never beside the name. */
+#playerList .player-row{grid-template-columns:32px minmax(0,1fr) minmax(70px,105px)!important;gap:8px!important;padding:10px!important;min-height:76px!important;align-items:center}
+#playerList .player-row>div:not(.player-metric){min-width:0}
+#playerList .player-more{width:32px;height:34px}
+#playerList .player-name-line{display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:4px 5px!important;min-width:0!important}
+#playerList .player-name-line .player-name{order:-1;flex:0 0 100%;max-width:100%;min-width:0;white-space:normal!important;overflow-wrap:anywhere!important;word-break:normal!important;overflow:visible!important;text-overflow:clip!important;font-size:16px!important;line-height:1.4!important}
+#playerList .player-name-line .profession-badges{flex:0 1 auto;min-width:0;max-width:100%;gap:4px;margin:0!important}
+#playerList .player-name-line .profession-pill{min-height:21px;padding:2px 6px;font-size:11px;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+#playerList .player-name-line .phase1-listed-badge{max-width:100%;min-width:0;white-space:normal;overflow-wrap:anywhere;font-size:10px!important;padding:2px 5px}
+#playerList .player-name-line .speed-my-player-mark{margin:0!important}
+#playerList .player-row .player-role{overflow-wrap:anywhere;white-space:normal;line-height:1.4}
+#playerList .player-metric{min-width:0!important;max-width:none!important;width:100%;align-self:center}
+#playerList .sidebar-best-top{flex-wrap:wrap;gap:3px 6px!important;white-space:normal!important;justify-content:flex-end}
+#playerList .sidebar-best-top .sidebar-rank-main{font-size:25px!important;max-width:100%;overflow-wrap:anywhere;white-space:normal}
+#playerList .sidebar-best-top .sidebar-best-time{font-size:12px!important;white-space:normal!important;overflow-wrap:anywhere}
+#playerList .player-metric>span{font-size:11px!important;white-space:normal;overflow-wrap:anywhere}
+@media(max-width:420px){#playerList .player-row{grid-template-columns:30px minmax(0,1fr) minmax(66px,86px)!important;gap:7px!important;padding:8px!important}#playerList .player-more{width:30px}#playerList .player-name-line .player-name{font-size:15px!important}#playerList .sidebar-best-top .sidebar-rank-main{font-size:23px!important}}
+</style>
 </head>
 <body>
 <nav class="topbar"><div class="topbar-inner">
