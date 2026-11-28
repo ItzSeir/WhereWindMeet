@@ -4210,18 +4210,10 @@ html[data-theme="light"] #speedExitGuard .exit-actions .exit-yes{background:line
   background:var(--speed-roster-role-bg,color-mix(in srgb,var(--speed-pop-muted) 10%,transparent));
   border:1px solid var(--speed-roster-role-border,color-mix(in srgb,var(--speed-pop-muted) 32%,transparent));
 }
-#teamCreateModal .speed-roster-person[data-role-family="鳴金"]{--speed-roster-role-text:#ffcc8c;--speed-roster-role-bg:rgba(234,150,65,.13);--speed-roster-role-border:rgba(234,150,65,.30)}
-#teamCreateModal .speed-roster-person[data-role-family="牽絲"]{--speed-roster-role-text:#d6a7ff;--speed-roster-role-bg:rgba(177,121,242,.15);--speed-roster-role-border:rgba(177,121,242,.31)}
-#teamCreateModal .speed-roster-person[data-role-family="破竹"]{--speed-roster-role-text:#a3c8ff;--speed-roster-role-bg:rgba(96,165,250,.13);--speed-roster-role-border:rgba(96,165,250,.30)}
-#teamCreateModal .speed-roster-person[data-role-family="裂石"]{--speed-roster-role-text:#c6b5ff;--speed-roster-role-bg:rgba(147,127,238,.13);--speed-roster-role-border:rgba(147,127,238,.30)}
 html[data-theme="light"] #teamCreateModal .speed-roster-person{
   border-color:rgba(70,99,147,.20);
   box-shadow:0 1px 3px rgba(60,86,125,.035);
 }
-html[data-theme="light"] #teamCreateModal .speed-roster-person[data-role-family="鳴金"]{--speed-roster-role-text:#975812}
-html[data-theme="light"] #teamCreateModal .speed-roster-person[data-role-family="牽絲"]{--speed-roster-role-text:#7945b5}
-html[data-theme="light"] #teamCreateModal .speed-roster-person[data-role-family="破竹"]{--speed-roster-role-text:#2556a1}
-html[data-theme="light"] #teamCreateModal .speed-roster-person[data-role-family="裂石"]{--speed-roster-role-text:#6847ad}
 @media(max-width:760px){
   #teamCreateModal .speed-roster-options{grid-template-columns:1fr;max-height:365px;gap:8px}
   #teamCreateModal .speed-roster-person{min-height:58px;padding:10px 12px}
@@ -4965,6 +4957,28 @@ body{background:var(--bg)!important}.speed-mobile-nav{display:none}.workspace{gr
 #teamList .team-card[hidden]{display:none!important}.speed-mobile-collapse{display:none!important}.speed-quick-tools .speed-quick-search{width:100%!important;max-width:none!important}.speed-quick-tools select{max-width:none!important}.player-panel .player-name{white-space:normal!important;overflow-wrap:anywhere!important;text-overflow:clip!important;line-height:1.35!important}.player-panel .player-name-line{min-width:0!important}.page:has(.workspace[hidden]) .speed-mobile-nav{display:none!important}
 @media(min-width:1201px){.workspace{grid-template-columns:minmax(350px,400px) minmax(0,1fr)!important}}
 @media(max-width:1200px){.speed-mobile-collapse{display:block!important;width:100%;margin-top:8px}}
+</style>
+<style id="school-color-fix">
+/* Unified martial school colors; shared by list, ranking and dialogs. */
+:root{--school-purple:#c29aff;--school-green:#7cd6bb;--school-blue:#83b1ff;--school-orange:#f3b877;}
+html[data-theme="light"]{--school-purple:#7042a8;--school-green:#087b53;--school-blue:#245aa8;--school-orange:#9c510b;}
+#teamCreateModal .speed-roster-person[data-role-family="破竹"]{--speed-roster-role-text:var(--school-purple);--speed-roster-role-bg:color-mix(in srgb,var(--school-purple) 13%,transparent);--speed-roster-role-border:color-mix(in srgb,var(--school-purple) 34%,transparent)}
+[data-job-family="破竹"]{--job-tone:var(--school-purple)}
+#rosterProfileModal .v20-role-group[data-role-category="破竹"] .v20-role-group-title::before{background:var(--school-purple)}
+#teamCreateModal .speed-roster-person[data-role-family="牽絲"]{--speed-roster-role-text:var(--school-green);--speed-roster-role-bg:color-mix(in srgb,var(--school-green) 13%,transparent);--speed-roster-role-border:color-mix(in srgb,var(--school-green) 34%,transparent)}
+[data-job-family="牽絲"]{--job-tone:var(--school-green)}
+#rosterProfileModal .v20-role-group[data-role-category="牽絲"] .v20-role-group-title::before{background:var(--school-green)}
+#teamCreateModal .speed-roster-person[data-role-family="鳴金"]{--speed-roster-role-text:var(--school-blue);--speed-roster-role-bg:color-mix(in srgb,var(--school-blue) 13%,transparent);--speed-roster-role-border:color-mix(in srgb,var(--school-blue) 34%,transparent)}
+[data-job-family="鳴金"]{--job-tone:var(--school-blue)}
+#rosterProfileModal .v20-role-group[data-role-category="鳴金"] .v20-role-group-title::before{background:var(--school-blue)}
+#teamCreateModal .speed-roster-person[data-role-family="裂石"]{--speed-roster-role-text:var(--school-orange);--speed-roster-role-bg:color-mix(in srgb,var(--school-orange) 13%,transparent);--speed-roster-role-border:color-mix(in srgb,var(--school-orange) 34%,transparent)}
+[data-job-family="裂石"]{--job-tone:var(--school-orange)}
+#rosterProfileModal .v20-role-group[data-role-category="裂石"] .v20-role-group-title::before{background:var(--school-orange)}
+#teamCreateModal .speed-roster-person[data-role-family="烈石"]{--speed-roster-role-text:var(--school-orange);--speed-roster-role-bg:color-mix(in srgb,var(--school-orange) 13%,transparent);--speed-roster-role-border:color-mix(in srgb,var(--school-orange) 34%,transparent)}
+[data-job-family="烈石"]{--job-tone:var(--school-orange)}
+#rosterProfileModal .v20-role-group[data-role-category="烈石"] .v20-role-group-title::before{background:var(--school-orange)}
+:is(#playersModal .existing-role-chip,.role-chip,.picker-player-role,.batch-role-chip):is([data-job-family="裂石"],[data-job-family="烈石"],[data-job-family="破竹"],[data-job-family="牽絲"],[data-job-family="鳴金"]){color:var(--job-tone,var(--muted));border-color:color-mix(in srgb,var(--job-tone,var(--muted)) 38%,var(--line));background:color-mix(in srgb,var(--job-tone,var(--muted)) 12%,var(--surface2))}
+html[data-theme="light"] .profession-pill{color:color-mix(in srgb,var(--job-tone) 80%,#17233c)}
 </style>
 </head>
 <body>
@@ -6051,7 +6065,7 @@ function renderPlayers(){
       ? `<div class="player-metric"><strong class="${s.hit?"warn":""}">${s.count}${limit?` / ${limit}`:""}</strong><span>當期紀錄</span></div>`
       : `<div class="player-metric"><strong class="best">${sidebarBestRankingMarkup(s.best)}</strong><span>最佳紀錄</span></div>`;
 
-    const roleChips=normalizeRoles(p).map(r=>`<span class="role-chip">${esc(r)}</span>`).join("");
+    const roleChips=normalizeRoles(p).map(r=>`<span class="role-chip" data-job-family="${esc(String(r).replace(/[【】\[\]()（）\s]/g,'').slice(0,2))}">${esc(r)}</span>`).join("");
 
     return`<div class="player-row ${selectedPlayerIds.has(p.id)?"selected":""}" data-player="${esc(p.id)}">
       <button type="button" class="player-more" data-player-more="${esc(p.id)}" aria-label="更多選項">⋯</button>
@@ -6326,7 +6340,7 @@ function renderPicker(){
   $("pickerTitle").textContent=`選擇第 ${pickerIndex+1} 位玩家`;
 
   $("pickerList").innerHTML=list.length?list.map(p=>{
-    const roles=normalizeRoles(p).map(r=>`<span class="picker-player-role">${esc(r)}</span>`).join("");
+    const roles=normalizeRoles(p).map(r=>`<span class="picker-player-role" data-job-family="${esc(String(r).replace(/[【】\[\]()（）\s]/g,'').slice(0,2))}">${esc(r)}</span>`).join("");
     return`<button class="picker-player" data-pick-player="${esc(p.id)}">
       <div>
         <div class="picker-player-name-line"><strong>${esc(p.name)}</strong>${firstPhaseBadge(p,listed)}</div>
@@ -6373,7 +6387,7 @@ function renderBatchPicker(){
 
   $("batchPickerList").innerHTML=list.length?list.map(p=>{
     const selected=batchSelectedIds.has(p.id);
-    const roles=normalizeRoles(p).map(r=>`<span class="batch-role-chip">${esc(r)}</span>`).join("");
+    const roles=normalizeRoles(p).map(r=>`<span class="batch-role-chip" data-job-family="${esc(String(r).replace(/[【】\[\]()（）\s]/g,'').slice(0,2))}">${esc(r)}</span>`).join("");
     return`<label class="batch-player ${selected?"selected":""}" data-batch-player="${esc(p.id)}">
       <input type="checkbox"${selected?" checked":""}>
       <div>
@@ -6909,7 +6923,7 @@ function newPlayerRow(p={}){
 function existingPlayerCard(p){
   const roles=normalizeRoles(p);
   const initial=(String(p.name||"?").trim().charAt(0)||"?").toUpperCase();
-  const roleHtml=roles.map(r=>`<span class="existing-role-chip">${esc(r)}</span>`).join("");
+  const roleHtml=roles.map(r=>`<span class="existing-role-chip" data-job-family="${esc(String(r).replace(/[【】\[\]()（）\s]/g,'').slice(0,2))}">${esc(r)}</span>`).join("");
   const searchText=norm(`${p.name||""} ${roles.join(" ")} ${p.note||""}`);
 
   return`<div class="existing-player-card" data-id="${esc(p.id||"")}" data-search="${esc(searchText)}">
@@ -8504,6 +8518,8 @@ initFirebase();
   }
   function playerGroupColor(player){
     const key=playerGroupKey(player);
+    const palette={"破竹":"var(--school-purple)","牽絲":"var(--school-green)","鳴金":"var(--school-blue)","裂石":"var(--school-orange)","烈石":"var(--school-orange)"};
+    if(palette[key])return palette[key];
     const hue=hashHue(key);
     return `hsl(${hue} 78% 68%)`;
   }
@@ -8999,7 +9015,7 @@ initFirebase();
 /* ===== v15: genuine management / leaderboard tabs + occupation badge fix ===== */
 (function(){
   const COLORS=['#7eafff','#b79aff','#6cd6b4','#ffc07a','#ed91cb','#8bd5eb','#c1c974','#f9a4a4','#b4a1eb'];
-  const FIRST_COLOR={"破竹":"#83b1ff","牽絲":"#c29aff","鳴金":"#f3b877","裂石":"#7cd6bb","青冥":"#92c7f4","九流":"#eaa3c4"};
+  const FIRST_COLOR={"破竹":"var(--school-purple)","牽絲":"var(--school-green)","鳴金":"var(--school-blue)","裂石":"var(--school-orange)","烈石":"var(--school-orange)","青冥":"#92c7f4","九流":"#eaa3c4"};
   const keyForRole=(role)=>{
     const r=String(role||'').replace(/[【】\[\]()（）\s]/g,'').trim();
     return (!r||r==='未設定')?'未設定':Array.from(r).slice(0,2).join('');
