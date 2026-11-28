@@ -4955,6 +4955,17 @@ body:has(.modal.show),body:has(.speed-pve-submodal.show),body:has(#speedExitGuar
   #quickGrid .quick-card,:is(.modal,.speed-pve-submodal) button{transition:none!important}
 }
 </style>
+<style id="speed-nov-ux-style">
+/* Nov 2026: compact ranking controls and responsive player access */
+body{background:var(--bg)!important}.speed-mobile-nav{display:none}.workspace{grid-template-columns:minmax(290px,350px) minmax(0,1fr)!important;gap:16px!important}.panel,.board,.cycle{box-shadow:none!important}.board{min-width:0}.player-panel{min-width:0}.player-list{overscroll-behavior:contain}.kicker,.phase-caption,.team-detail-eyebrow{display:none!important}.quick-head strong{font-size:19px!important}.quick{scroll-margin-top:110px}.speed-quick-tools{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;align-items:stretch!important}.speed-quick-tools .speed-quick-search{grid-column:span 2;min-width:0}.speed-quick-tools :is(button,select){min-width:0!important;width:100%!important;min-height:40px!important;font-size:12px!important;white-space:normal!important}.speed-quick-filter-count{align-self:center;justify-self:end;white-space:nowrap}.quick-count.speed-full{color:var(--green)!important}.quick-card .chip[hidden],.speed-quick-row[hidden]{display:none!important}.quick-card .chips{min-width:0}.quick-card .chip{font-size:12px!important;max-width:100%;overflow:hidden;text-overflow:ellipsis}.quick-card .quick-name{overflow-wrap:anywhere!important}.quick-card .quick-stat strong{font-variant-numeric:tabular-nums}.quick-card .quick-stat span{font-size:12px!important}.quick-card .quick-stat strong{font-size:20px!important}.quick-card .quick-count{font-size:12px!important}.quick-card .speed-extra-chip{font-weight:700}.team-detail-dialog .roster .slot{min-height:100px!important}.team-detail-dialog .roster .slot strong{font-size:15px!important}.team-detail-dialog .roster .slot-actions button{min-height:34px!important}.phase-standings{scroll-margin-top:110px}.quick-grid{min-width:0}#quickGrid .speed-quick-row{min-width:0}
+@media(min-width:1201px){#quickGrid{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))!important}}
+@media(max-width:1200px){.workspace{grid-template-columns:1fr!important}.speed-mobile-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0 0 10px}.speed-mobile-nav button{min-height:40px;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--text);font-size:13px;font-weight:700}.speed-mobile-nav button[aria-expanded=true]{color:var(--blue);border-color:var(--blue)}.player-panel.speed-mobile-collapsed:not(.expanded){display:none!important}.player-panel:not(.expanded){position:relative!important;top:auto!important}.player-list{max-height:300px!important}.player-panel.expanded .player-list{max-height:none!important} }
+@media(max-width:760px){.speed-quick-tools{grid-template-columns:repeat(2,minmax(0,1fr))!important}.speed-quick-tools .speed-quick-search{grid-column:1/-1}.speed-quick-tools #speedQuickCount{grid-column:1/-1!important;justify-self:end}.speed-quick-tools :is(button,select){font-size:13px!important;min-height:40px!important}.speed-quick-tools #speedResetFilters{grid-column:1/-1}.quick-card .quick-stat strong{font-size:18px!important}.quick-card .chip{font-size:12px!important}.quick-card .quick-name{font-size:15px!important}.team-detail-dialog .roster .slot{min-height:94px!important}#teamDetailModal .roster{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important}#teamDetailModal .roster .slot{padding:12px 7px!important}#teamDetailModal .roster .slot strong{font-size:14px!important}.speed-mobile-nav{position:relative;z-index:1}.quick,.phase-standings{scroll-margin-top:110px}.page .phase-summary-card strong{font-size:22px!important}.speed-toolbar-popover{max-width:calc(100vw - 24px)} }
+
+#teamList .team-card[hidden]{display:none!important}.speed-mobile-collapse{display:none!important}.speed-quick-tools .speed-quick-search{width:100%!important;max-width:none!important}.speed-quick-tools select{max-width:none!important}.player-panel .player-name{white-space:normal!important;overflow-wrap:anywhere!important;text-overflow:clip!important;line-height:1.35!important}.player-panel .player-name-line{min-width:0!important}.page:has(.workspace[hidden]) .speed-mobile-nav{display:none!important}
+@media(min-width:1201px){.workspace{grid-template-columns:minmax(350px,400px) minmax(0,1fr)!important}}
+@media(max-width:1200px){.speed-mobile-collapse{display:block!important;width:100%;margin-top:8px}}
+</style>
 </head>
 <body>
 <nav class="topbar"><div class="topbar-inner">
@@ -4999,7 +5010,8 @@ body:has(.modal.show),body:has(.speed-pve-submodal.show),body:has(#speedExitGuar
   </section>
   <div class="phase-summary" id="phaseSummary" aria-live="polite"></div>
   <div class="phase1-notice" id="phase1Notice" hidden aria-live="polite"></div>
-  <section class="workspace">
+  <div class="speed-mobile-nav" aria-label="快速導覽"><button type="button" id="speedMobilePlayers" aria-expanded="false">展開玩家</button><button type="button" id="speedMobileTeams">隊伍排名</button><button type="button" id="speedMobileStandings">隊伍總表</button></div>
+<section class="workspace">
     <aside class="panel player-panel" id="playerPanel">
       <div class="panel-head">
         <div class="panel-title"><div><h2>競速共用玩家</h2><div class="small" id="playerCount">0 人 · 5/10 共用</div></div><button class="icon-btn" id="expandPlayersBtn">⛶</button></div>
@@ -10772,7 +10784,7 @@ initFirebase();
 
 /* ===== Ranking grid: useful search / my-teams filter / readable card layout ===== */
 (function(){
-  let query='',onlyMine=false,order='rank';
+  let query='',onlyMine=false,order='rank',modeFilter='',statusFilter='',fullRoster=SIZE===5;
   const myKey='wwm_speed_my_player_v1';
   const byId=id=>document.getElementById(id);
   const findTeam=id=>visibleTeams().find(t=>String(t.id)===String(id));
@@ -10790,7 +10802,11 @@ initFirebase();
         <input type="search" id="speedQuickSearch" placeholder="搜尋隊伍或隊員" autocomplete="off" aria-label="搜尋隊伍或隊員">
       </label>
       <button type="button" id="speedQuickMine" class="speed-only-mine" aria-pressed="false">只看我的隊伍</button>
-      <select class="speed-quick-sort" id="speedQuickSort" aria-label="隊伍排序方式"><option value="rank">遊戲排名優先</option><option value="recent">最近更新優先</option></select>
+      <select class="speed-quick-sort" id="speedQuickSort" aria-label="隊伍排序方式"><option value="rank">遊戲排名優先</option><option value="recent">最近更新優先</option><option value="time">通關時間最短</option><option value="vacancy">缺人最多</option></select>
+      <select id="speedModeFilter" class="speed-quick-sort" aria-label="副本模式"><option value="">全部模式</option><option value="normal">普通本</option><option value="challenge">挑戰本</option></select>
+      <select id="speedStatusFilter" class="speed-quick-sort" aria-label="隊伍狀態"><option value="">全部狀態</option><option value="open">尚有空位</option><option value="full">隊伍已滿</option><option value="unscored">未記錄成績</option><option value="scored">已有成績</option></select>
+      <button type="button" id="speedRosterToggle" aria-pressed="${fullRoster}" class="speed-only-mine">${fullRoster?'精簡名單':'完整名單'}</button>
+      <button type="button" id="speedResetFilters" class="speed-only-mine">重設篩選</button>
       <span class="speed-quick-filter-count" id="speedQuickCount" aria-live="polite"></span>`;
     grid.before(box);
     byId('speedQuickSearch').addEventListener('input',e=>{query=normal(e.target.value);apply();});
@@ -10804,17 +10820,22 @@ initFirebase();
       apply();
     });
     byId('speedQuickSort').addEventListener('change',e=>{order=e.target.value;apply();});
+    byId('speedModeFilter').onchange=e=>{modeFilter=e.target.value;apply();};
+    byId('speedStatusFilter').onchange=e=>{statusFilter=e.target.value;apply();};
+    byId('speedRosterToggle').onclick=()=>{fullRoster=!fullRoster;const b=byId('speedRosterToggle');b.textContent=fullRoster?'精簡名單':'完整名單';b.setAttribute('aria-pressed',String(fullRoster));apply();};
+    byId('speedResetFilters').onclick=()=>{query='';onlyMine=false;order='rank';modeFilter=statusFilter='';byId('speedQuickSearch').value='';byId('speedQuickSort').value='rank';byId('speedModeFilter').value=byId('speedStatusFilter').value='';const b=byId('speedQuickMine');b.setAttribute('aria-pressed','false');b.classList.remove('is-active');apply();};
   }
   function condenseRoster(card){
     const box=card.querySelector('.chips');if(!box)return;
     box.querySelectorAll('.speed-extra-chip').forEach(n=>n.remove());
     const chips=[...box.querySelectorAll('.chip')];
-    chips.forEach((chip,i)=>chip.hidden=i>=4);
-    if(chips.length>4){
+    const limit=fullRoster?SIZE:(SIZE===5?3:5);
+    chips.forEach((chip,i)=>chip.hidden=i>=limit);
+    if(chips.length>limit){
       const span=document.createElement('span');
       span.className='chip speed-extra-chip';
-      span.textContent=`＋${chips.length-4} 位`;
-      span.title=`另外 ${chips.length-4} 位隊員，可點卡片查看`;
+      span.textContent=`＋${chips.length-limit} 位`;
+      span.title=`另外 ${chips.length-limit} 位隊員，可點卡片查看`;
       box.append(span);
     }
   }
@@ -10828,15 +10849,23 @@ initFirebase();
     arr.forEach(({card})=>condenseRoster(card));
     arr.sort((a,b)=>{
       if(order==='recent')return Number(teamUpdatedMs(b.team)||0)-Number(teamUpdatedMs(a.team)||0);
+      if(order==='time')return Number(phaseResult(a.team)?.timeMs||Infinity)-Number(phaseResult(b.team)?.timeMs||Infinity)||0;
+      if(order==='vacancy')return phaseMembersOf(a.team).filter(Boolean).length-phaseMembersOf(b.team).filter(Boolean).length;
       const ra=manualRankOf(a.team)??Infinity,rb=manualRankOf(b.team)??Infinity;
       if(ra!==rb)return ra-rb;
       return Number(phaseResult(a.team)?.timeMs||Infinity)-Number(phaseResult(b.team)?.timeMs||Infinity);
     });
     let visible=0;
+    const listHost=byId('teamList'), listCards=new Map([...listHost.querySelectorAll('.team-card[id]')].map(el=>[el.id.slice(5),el]));
     arr.forEach(({row,card,team})=>{
       const info=normal(`${team?.name||''} ${memberDisplayNames(team||{}).join(' ')} ${manualRankOf(team)||''}`);
-      const matches=(!query||info.includes(query))&&(!onlyMine||isMyTeam(team));
+      const count=phaseMembersOf(team).filter(Boolean).length, scored=!!phaseResult(team);
+      const statusOK=!statusFilter||(statusFilter==='open'&&count<SIZE)||(statusFilter==='full'&&count===SIZE)||(statusFilter==='unscored'&&!scored)||(statusFilter==='scored'&&scored);
+      const matches=(!query||info.includes(query))&&(!onlyMine||isMyTeam(team))&&(!modeFilter||normalizeTeamMode(team)===modeFilter)&&statusOK;
+      const badge=card.querySelector('.quick-count');if(badge){badge.classList.toggle('speed-full',count===SIZE);badge.setAttribute('title',count===SIZE?'隊伍已滿':`尚缺 ${SIZE-count} 人`);}
+
       row.hidden=!matches;
+      const listCard=listCards.get(String(team?.id));if(listCard){listCard.hidden=!matches;listHost.append(listCard);}
       if(matches)visible++;
       grid.append(row);
     });
@@ -10845,13 +10874,14 @@ initFirebase();
       if(!empty){empty=document.createElement('div');empty.id='speedQuickNothing';grid.append(empty)}
       empty.textContent=onlyMine?'目前沒有符合條件的我的隊伍':'沒有符合條件的隊伍';
     }else empty?.remove();
-    byId('speedQuickCount').textContent=(query||onlyMine)?`${visible} / ${total} 隊`:'';
+    byId('speedQuickCount').textContent=`${visible} / ${total} 隊`;
   }
   // Decorator wrappers have already been installed. Work after them to keep the profile and update badges intact.
   const baseQuick=renderQuick;
   renderQuick=function(){const result=baseQuick.apply(this,arguments);apply();return result};
   const baseAll=renderAll;
   renderAll=function(){const result=baseAll.apply(this,arguments);apply();return result};
+  const baseTeams=renderTeams;renderTeams=function(){const result=baseTeams.apply(this,arguments);apply();return result};
   // A profile binding can change without a full render.
   document.addEventListener('click',e=>{
     if(e.target.closest('#speedMyConfirm,#speedMyUnbind'))queueMicrotask(apply);
@@ -10938,5 +10968,9 @@ initFirebase();
 })();
 </script>
 
+<script id="speed-nov-ux-script">
+(function(){const get=id=>document.getElementById(id), panel=get('playerPanel'),toggle=get('speedMobilePlayers');if(!panel||!toggle)return;let open=false;const collapse=document.createElement('button');collapse.type='button';collapse.className='speed-mobile-collapse btn';collapse.textContent='收合玩家';panel.querySelector('.panel-head')?.append(collapse);collapse.onclick=()=>{open=false;sync();toggle.scrollIntoView({block:'center'});};function sync(){panel.classList.toggle('speed-mobile-collapsed',!open);toggle.textContent=open?'收合玩家':'展開玩家';toggle.setAttribute('aria-expanded',String(open));}sync();toggle.onclick=()=>{open=!open;sync();if(open)panel.scrollIntoView({block:'nearest'});};get('speedMobileTeams').onclick=()=>document.querySelector('.quick')?.scrollIntoView({block:'start',behavior:'smooth'});get('speedMobileStandings').onclick=()=>get('phaseStandings')?.scrollIntoView({block:'start',behavior:'smooth'});})();
+</script>
+<script>if(location.protocol==='file:'){document.querySelectorAll('a[href="5人競速"],a[href="10人競速"],a[href="百業戰"]').forEach(a=>a.setAttribute('href',a.getAttribute('href')+'.html'));}</script>
 </body>
 </html>
