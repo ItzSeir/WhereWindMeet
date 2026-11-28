@@ -241,6 +241,13 @@ h1{font-size:38px!important}
 }
 
 </style>
+<style id="war-daily-ux">
+/* 2026-11: compact daily lineup workspace */
+body{background:var(--bg)} .page{width:min(1500px,calc(100% - 36px))!important;padding-top:108px!important} h1{font-size:clamp(26px,3vw,34px)!important;line-height:1.3} .page-head{align-items:center;margin-bottom:18px} .weekbar{box-shadow:none;padding:12px 16px!important;margin-bottom:12px}.week-main{min-width:0}.week-select{min-width:0!important;width:min(290px,100%)}.week-label{font-size:12px!important}.war-days{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}.war-day-tab{display:flex;justify-content:space-between;align-items:center;text-align:left;padding:14px 18px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--text);gap:12px}.war-day-tab.active{border-color:var(--orange);box-shadow:inset 0 0 0 1px var(--orange);background:color-mix(in srgb,var(--orange) 6%,var(--surface))}.war-day-tab strong{font-size:18px;display:block}.war-day-tab small{font-size:12px;color:var(--muted);font-weight:600}.war-day-tab span{font-size:12px;color:var(--muted)}.war-tab-right{width:38%;text-align:right}.war-tab-right b{font-size:22px;font-variant-numeric:tabular-nums}.war-progress{height:5px;border-radius:8px;background:var(--line);overflow:hidden;margin-top:6px}.war-progress i{display:block;height:100%;background:var(--orange);border-radius:8px}.workspace{grid-template-columns:minmax(260px,310px) minmax(0,1fr)!important;gap:16px!important}.player-panel,.board{box-shadow:none;border-radius:16px!important;min-width:0}.player-panel{top:102px}.player-head{padding:14px!important}.player-head h2{font-size:19px!important}.player-filter-grid{grid-template-columns:minmax(0,1fr)!important;gap:7px}.player-filter-grid select,.search{min-width:0;width:100%;height:42px!important}.war-player-tools{display:flex;gap:6px;padding:9px 12px;border-bottom:1px solid var(--line)}.war-player-tools button,#warSelection button{flex:1;padding:7px 9px;min-height:36px;border:1px solid var(--line);border-radius:8px;background:var(--surface2);color:var(--text);font-size:12px;font-weight:700}.war-player-tools button[aria-pressed=true]{border-color:var(--orange);color:var(--orange)}.war-collapsed .player-list{display:none}.player-list{max-height:calc(100dvh - 345px);min-height:100px;overscroll-behavior:contain}.player{min-height:62px!important;padding:8px!important;grid-template-columns:32px minmax(0,1fr)!important}.player strong{font-size:14px!important;overflow-wrap:anywhere}.player.war-picked{border-color:var(--orange);box-shadow:inset 3px 0 var(--orange)}.war-status{display:inline-block!important;font-size:11px!important;margin:3px 0 0!important;color:var(--muted)!important}.war-status.defense{color:var(--blue)!important}.war-status.offense{color:var(--orange)!important}.war-status.available{color:var(--green)!important}.board{padding:14px!important}.days{display:block!important}.day-card{box-shadow:none;border:0!important;background:transparent}.day-head{padding:0 0 14px!important;align-items:center}.day-actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.day-actions button{font-size:12px!important;padding:7px 10px;min-height:38px!important}.day-body{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0!important}.war-side{min-width:0;padding:12px;background:var(--surface2);border:1px solid var(--line);border-radius:13px}.war-side.defense{--side-color:var(--blue)}.war-side.offense{--side-color:var(--orange)}.war-side .side-title{color:var(--side-color);font-size:14px!important;margin:0!important}.side-title strong{font-size:16px}.war-side .war-progress{margin:7px 0 12px}.war-side .war-progress i{background:var(--side-color)}.slots{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px!important;margin:0!important}.slot{min-width:0;min-height:82px!important;padding:23px 6px 8px!important;border-radius:9px!important;border-width:1px!important}.slot.filled{border-left:3px solid var(--side-color);background:var(--surface)}.slot>div{min-width:0;max-width:100%}.slot strong{display:block;font-size:13px!important;line-height:1.35;overflow-wrap:anywhere}.slot span{font-size:11px!important;line-height:1.35;overflow-wrap:anywhere}.slot .slot-no{font-size:10px!important;top:5px;left:7px}.slot .remove{width:24px!important;min-width:24px!important;height:24px!important;top:2px!important;right:2px!important;background:transparent!important;color:var(--muted)!important;border:0!important;font-size:19px!important}.slot .remove:hover{color:var(--red)!important;background:var(--surface2)!important}.slot .slot-empty-label{color:var(--muted)!important;font-weight:600}.slot.over{outline:2px solid var(--side-color)} #warSelection{display:flex;justify-content:space-between;align-items:center;gap:10px;background:color-mix(in srgb,var(--orange) 9%,var(--surface));border:1px solid var(--orange);padding:9px 12px;border-radius:10px;margin-bottom:12px;font-size:13px}#warSelection[hidden]{display:none}#warSelection button{flex:0 0 auto}.toast{font-size:14px!important;padding:11px 18px!important;max-width:90vw;pointer-events:none}.modal-card{max-height:calc(100dvh - 32px);overscroll-behavior:contain}.modal-card input,.modal-card select{font-size:14px!important;min-width:0;width:100%}.role-dropdown-option input{width:17px!important}.role-dropdown-menu{width:100%;min-width:0}.existing-player-summary{min-width:0}.existing-player-summary .name{overflow-wrap:anywhere}body:has(.modal.show){overflow:hidden}.modal[ id="confirmDeleteModal"]{z-index:10001}.btn:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+@media(max-width:1050px){.workspace{grid-template-columns:260px minmax(0,1fr)!important}.day-body{grid-template-columns:1fr}.slots{grid-template-columns:repeat(5,minmax(0,1fr))!important}}
+@media(max-width:760px){.topbar{position:sticky!important;top:0!important;left:auto!important;transform:none!important;width:100%!important;border-radius:0!important;border-width:0 0 1px!important}.topbar-content{min-height:0!important;padding:8px 12px!important;gap:5px!important}.nav-wrap{justify-content:space-between}.nav{min-width:0}.nav a{padding:8px 9px!important;font-size:12px!important}.theme-toggle{white-space:nowrap}.page{width:calc(100% - 20px)!important;padding:18px 0 30px!important}.page-head{gap:10px}.page-head .actions{width:100%;display:grid;grid-template-columns:1fr 1fr}.weekbar{flex-direction:row;align-items:center;flex-wrap:wrap;padding:10px!important}.week-main{width:100%}.week-main>div{flex:1}.week-select{width:100%}.war-days{gap:8px;margin-bottom:10px}.war-day-tab{padding:10px;gap:6px}.war-day-tab strong{font-size:16px}.war-tab-right b{font-size:19px}.workspace{grid-template-columns:1fr!important;gap:10px!important}.player-panel{position:relative;top:auto}.player-head{padding:10px!important}.player-filter-grid{grid-template-columns:minmax(0,1fr) minmax(92px,.55fr)!important}.war-collapsed .player-filter-grid{display:none}.player-list{max-height:260px;min-height:0}.board{padding:10px!important}.day-head{gap:6px;align-items:flex-start}.day-name{font-size:17px!important}.day-meta{font-size:11px!important}.day-actions button{font-size:11px!important;padding:5px 8px}.day-body{gap:10px}.war-side{padding:10px}.slots{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:5px!important}.slot{min-height:68px!important;padding-top:19px!important}.slot strong{font-size:13px!important}.slot .remove{min-width:30px!important;width:30px!important;height:28px!important}.modal{padding:8px!important}.modal-card{max-height:calc(100dvh - 16px);padding:14px!important}.slot-picker-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.picker-player{min-width:0;padding:9px;min-height:62px;overflow-wrap:anywhere}.existing-player-summary{grid-template-columns:34px minmax(0,1fr) auto!important}.existing-player-summary .toggle{grid-column:3;grid-row:1;min-width:60px}.players-modal-footer{bottom:-14px;margin:14px -14px -14px;padding:10px 14px}.role-dropdown-menu{position:static;margin-top:4px;box-shadow:none}.modal-card input,.modal-card select{font-size:16px!important}}
+@media(max-width:360px){.slots{grid-template-columns:repeat(2,minmax(0,1fr))!important}.war-day-tab{padding:8px}.war-tab-right{width:32%}}
+</style>
 </head>
 <body>
 <nav class="topbar"><div class="topbar-content"><div class="brand-group"><span class="brand-badge">夢回花深處</span><span class="brand-badge sub">百業戰</span></div><div class="nav-wrap"><div class="nav">
@@ -249,8 +256,9 @@ h1{font-size:38px!important}
   <a class="active" href="百業戰">百業戰</a>
 </div><button class="theme-toggle" id="themeToggleBtn">☀ 白天</button></div></div></nav>
 <main class="page">
-<header class="page-head"><div><div class="kicker">GUILD WAR (GVG)</div><h1>百業戰管理 <span style="display:inline-flex;vertical-align:middle;padding:4px 8px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--orange);font-size:10px;font-weight:900">測試版</span></h1><p class="subtitle">週六、週日 20:30 · 15 防守 / 15 進攻</p></div><div class="actions"><button class="btn" id="exportBtn">⇩ 匯出 Excel</button><button class="btn" id="playersBtn">百業戰玩家資料</button></div></header>
-<section class="weekbar"><div class="week-main"><div><div class="week-label">WEEK</div><select class="week-select" id="weekSelect"></select></div><span class="state-pill current" id="weekState">本週</span><span class="week-label" id="weekMeta"></span></div><button class="btn" id="backWeekBtn" hidden>返回本週</button></section>
+<header class="page-head"><div><h1>百業戰管理 <span style="display:inline-flex;vertical-align:middle;padding:4px 8px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--orange);font-size:10px;font-weight:900">測試版</span></h1><p class="subtitle">週六、週日 20:30 · 15 防守 / 15 進攻</p></div><div class="actions"><button class="btn" id="exportBtn">⇩ 匯出 Excel</button><button class="btn" id="playersBtn">百業戰玩家資料</button></div></header>
+<section class="weekbar"><div class="week-main"><div><div class="week-label">選擇週次</div><select class="week-select" id="weekSelect"></select></div><span class="state-pill current" id="weekState">本週</span><span class="week-label" id="weekMeta"></span></div><button class="btn" id="backWeekBtn" hidden>返回本週</button></section>
+<section class="war-days" id="warDays" aria-label="選擇出戰日期"></section>
 <section class="workspace">
 <aside class="player-panel">
   <div class="player-head">
@@ -260,9 +268,10 @@ h1{font-size:38px!important}
       <select class="profession-filter" id="professionFilter"><option value="">全部職業</option></select>
     </div>
   </div>
+  <div class="war-player-tools"><button type="button" id="warAvailability" aria-pressed="false">只看未編成</button><button type="button" id="warPlayersToggle" aria-expanded="true">收合名單</button></div>
   <div class="player-list" id="playerList"></div>
 </aside>
-<section class="board"><div id="reviewNote"></div><div class="days" id="days"></div></section>
+<section class="board"><div id="reviewNote"></div><div id="warSelection" hidden></div><div class="days" id="days"></div></section>
 </section>
 </main>
 <div class="modal" id="playersModal"><div class="modal-card players-manager-card">
@@ -446,6 +455,15 @@ let slotPickerProfession="";
 let playerMenuId="";
 let singleEditingPlayerId="";
 let pendingConfirmAction=null;
+let activeWarDay=new Date().getDay()===0?"sunday":"saturday", availableOnly=false, pickedWarPlayer="";
+let warPlayersCollapsed=matchMedia('(max-width: 760px)').matches;
+function warLocation(d,pid){for(const section of ["defense","offense"]){const index=(d?.[section]||[]).indexOf(pid);if(index>=0)return {section,index};}return null;}
+function warSide(section){return section==="defense"?"防守":"進攻";}
+function warDayLabel(day){return day==="saturday"?"週六":"週日";}
+function renderWarTabs(){const w=state.weeks[selectedWeek];$("warDays").innerHTML=["saturday","sunday"].map(day=>{const n=dayFilledCount(w?.[day]),date=day==="saturday"?selectedWeek:addDays(selectedWeek,1);return `<button type="button" class="war-day-tab ${day===activeWarDay?'active':''}" data-war-day="${day}" aria-pressed="${day===activeWarDay}"><div><strong>${warDayLabel(day)} <small>${fmt(date)}</small></strong><span>20:30</span></div><div class="war-tab-right"><b>${n}<small>/30</small></b><div class="war-progress"><i style="width:${Math.min(100,n/30*100)}%"></i></div></div></button>`}).join('');}
+function renderWarSelection(){const p=state.players.find(x=>x.id===pickedWarPlayer),el=$("warSelection");el.hidden=!p||isReview();el.innerHTML=p?`<span>已選 <strong>${esc(p.name)}</strong> · 點選位置編成</span><button type="button" id="warClearPicked">取消選擇</button>`:"";if(p)$("warClearPicked").onclick=()=>{pickedWarPlayer="";renderPlayers();renderWarSelection();};}
+function syncWarPlayerToggle(){document.querySelector('.player-panel').classList.toggle('war-collapsed',warPlayersCollapsed);const b=$("warPlayersToggle");b.textContent=warPlayersCollapsed?"展開名單":"收合名單";b.setAttribute('aria-expanded',String(!warPlayersCollapsed));}
+
 
 function roleDropdown(selected=[]){
   const chosen=new Set(normalizeRoleSelection(selected));
@@ -579,24 +597,26 @@ function renderWeeks(){
   $("reviewNote").innerHTML=isReview()?`<div class="review-note"><strong>回顧模式：</strong>正在查看 ${fmt(selectedWeek)}–${fmt(addDays(selectedWeek,1))}。歷史週次只讀。</div>`:""
 }
 function renderPlayers(){
-  const q=norm($("search").value);
+  const q=norm($("search").value), day=state.weeks[selectedWeek]?.[activeWarDay];
   $("professionFilter").innerHTML=professionOptions(selectedProfessionFilter);
 
   const list=state.players
     .filter(p=>{
       const hit=!q||norm(`${p.name} ${playerRolesText(p)} ${p.note}`).includes(q);
       const prof=!selectedProfessionFilter||normalizeRoles(p).includes(selectedProfessionFilter);
-      return hit&&prof;
+      return hit&&prof&&(!availableOnly||!warLocation(day,p.id));
     })
     .sort((a,b)=>a.name.localeCompare(b.name,"zh-Hant"));
 
-  $("playerCount").textContent=`${list.length} 人`;
+  $("playerCount").textContent=`${list.length} / ${state.players.length} 人`;
   $("playerList").innerHTML=list.length?list.map(p=>{
     const chips=normalizeRoles(p).map(r=>`<span class="player-role-chip">${esc(r)}</span>`).join("");
-    return`<div class="player" draggable="${!isReview()}" data-player="${esc(p.id)}">
+    const loc=warLocation(day,p.id);
+    return`<div class="player ${pickedWarPlayer===p.id?'war-picked':''}" draggable="${!isReview()}" data-player="${esc(p.id)}" ${!isReview()?'tabindex="0" role="button"':''}>
+
       <button type="button" class="player-more" data-player-more="${esc(p.id)}">⋯</button>
       <div>
-        <strong>${esc(p.name)}</strong>
+        <strong>${esc(p.name)}</strong><span class="war-status ${loc?loc.section:"available"}">${loc?`${warSide(loc.section)} · ${loc.index+1}`:"未編成"}</span>
         <div class="player-role-chips">${chips}</div>
         ${p.note?`<span>${esc(p.note)}</span>`:""}
       </div>
@@ -608,37 +628,39 @@ function renderPlayers(){
       el.ondragstart=e=>{
         if(e.target.closest("[data-player-more]")){e.preventDefault();return}
         e.dataTransfer.setData("text/player",el.dataset.player);
-        e.dataTransfer.effectAllowed="copy";
+        e.dataTransfer.effectAllowed="move";
       };
     });
   }
 }
 function slot(dayKey,section,i,pid){
   const p=getPlayer(pid);
-  return`<div class="slot ${p?"filled":""}" data-day="${dayKey}" data-section="${section}" data-index="${i}">
+  return`<div class="slot ${p?"filled":""}" data-day="${dayKey}" data-section="${section}" data-index="${i}" ${!isReview()?`tabindex="0" role="button" aria-label="${warSide(section)}第 ${i+1} 位${p?`，${esc(p.name)}`:"，空位"}" draggable="${!!p}"`:""}>
     <span class="slot-no">${i+1}</span>
     ${p?`<div>
       <strong>${esc(p.name)}</strong>
       <span>${esc(playerRolesText(p))}</span>
     </div>
-    ${!isReview()?`<button class="remove" data-remove="${esc(pid)}">×</button>`:""}`
+    ${!isReview()?`<button class="remove" data-remove="${esc(pid)}" aria-label="移除 ${esc(p.name)}">×</button>`:""}`
     :`<span class="slot-empty-label">${isReview()?"空位":"＋ 選擇玩家"}</span>`}
   </div>`;
 }
 function renderDay(dayKey,label,date,obj){
-  const d=ensureWeek({[dayKey]:obj},selectedWeek)[dayKey],def=rosterIds(d.defense).length,off=rosterIds(d.offense).length;
-  return`<article class="day-card"><div class="day-head"><div><div class="day-name">${esc(d.name||label+"百業戰")}</div><div class="day-meta">${fmt(date)} ${label} · 20:30 · 防守 ${def}/15 · 進攻 ${off}/15</div></div><div class="day-actions">${!isReview()?`<button data-rename="${dayKey}">改名</button>`:""}</div></div><div class="day-body"><div class="side-title"><span>防守</span><span>${def}/15</span></div><div class="slots">${Array.from({length:15},(_,i)=>slot(dayKey,"defense",i,(d.defense||[])[i])).join("")}</div><div class="side-title"><span>進攻</span><span>${off}/15</span></div><div class="slots">${Array.from({length:15},(_,i)=>slot(dayKey,"offense",i,(d.offense||[])[i])).join("")}</div></div></article>`
+ const d=ensureWeek({[dayKey]:obj},selectedWeek)[dayKey],def=rosterIds(d.defense).length,off=rosterIds(d.offense).length;
+ const side=(section,n)=>`<section class="war-side ${section}"><div class="side-title"><strong>${warSide(section)}</strong><span>${n}/15</span></div><div class="war-progress"><i style="width:${Math.min(100,n/15*100)}%"></i></div><div class="slots">${Array.from({length:15},(_,i)=>slot(dayKey,section,i,(d[section]||[])[i])).join("")}</div></section>`;
+ return `<article class="day-card"><div class="day-head"><div><div class="day-name">${esc(d.name||label+"百業戰")}</div><div class="day-meta">${fmt(date)} ${label} · 20:30 · 尚缺 ${Math.max(0,30-def-off)} 人</div></div><div class="day-actions">${!isReview()?`<button data-copy-day="${dayKey}">複製至${dayKey==='saturday'?'週日':'週六'}</button><button data-rename="${dayKey}">改名</button>`:""}</div></div><div class="day-body">${side("defense",def)}${side("offense",off)}</div></article>`;
 }
 function renderDays(){
   state.weeks[selectedWeek]=ensureWeek(state.weeks[selectedWeek],selectedWeek);
   const w=state.weeks[selectedWeek];
-  $("days").innerHTML=
-    renderDay("saturday","週六",selectedWeek,w.saturday)+
-    renderDay("sunday","週日",addDays(selectedWeek,1),w.sunday);
+  renderWarTabs();renderWarSelection();
+  $("days").innerHTML=renderDay(activeWarDay,warDayLabel(activeWarDay),activeWarDay==="saturday"?selectedWeek:addDays(selectedWeek,1),w[activeWarDay]);
 
   if(isReview())return;
 
   document.querySelectorAll(".slot").forEach(s=>{
+    s.ondragstart=e=>{const pid=w[s.dataset.day]?.[s.dataset.section]?.[Number(s.dataset.index)];if(!pid||e.target.closest('button')){e.preventDefault();return;}e.dataTransfer.setData('text/player',pid);e.dataTransfer.effectAllowed='move';};
+    s.onkeydown=e=>{if(e.target===s&&(e.key==='Enter'||e.key===' ')){e.preventDefault();s.click();}};
     s.ondragover=e=>{e.preventDefault();s.classList.add("over")};
     s.ondragleave=()=>s.classList.remove("over");
     s.ondrop=e=>{
@@ -649,6 +671,7 @@ function renderDays(){
     };
     s.onclick=e=>{
       if(e.target.closest("[data-remove]"))return;
+      if(pickedWarPlayer){assign(s.dataset.day,s.dataset.section,Number(s.dataset.index),pickedWarPlayer);return;}
       openSlotPicker(s.dataset.day,s.dataset.section,Number(s.dataset.index));
     };
   });
@@ -660,22 +683,19 @@ function renderDays(){
   });
 
   document.querySelectorAll("[data-rename]").forEach(b=>b.onclick=()=>renameDay(b.dataset.rename));
+  document.querySelectorAll('[data-copy-day]').forEach(b=>b.onclick=()=>{const from=b.dataset.copyDay,to=from==='saturday'?'sunday':'saturday',week=selectedWeek;openConfirm({title:'複製編成',message:`將${warDayLabel(from)}的編成複製至${warDayLabel(to)}？`,detail:'將取代目標日期的防守及進攻名單，不更改日期或編成名稱。',confirmText:'複製',action:()=>{if(isReview()||selectedWeek!==week)return;const ww=state.weeks[week];for(const section of ['defense','offense'])ww[to][section]=Array.from({length:15},(_,i)=>ww[from][section]?.[i]||null);persist();renderAll();toast('已複製編成');}});});
 }
 function renderAll(){renderWeeks();renderPlayers();renderDays()}
 function assign(day,section,index,pid){
-  const w=state.weeks[selectedWeek]=ensureWeek(state.weeks[selectedWeek],selectedWeek);
-  const d=w[day],p=state.players.find(x=>x.id===pid);
-  if(!p)return;
-
-  const occupant=(d[section]||[])[index]||null;
-  const all=[...rosterIds(d.defense),...rosterIds(d.offense)].filter(id=>id!==occupant);
-  if(all.includes(pid)){toast(`${p.name} 已在這一天編成`);return}
-
-  d[section]=Array.from({length:15},(_,i)=>(d[section]||[])[i]||null);
-  d[section][index]=pid;
-  state.playerArchive[p.id]=snap(p);
-  persist();
-  renderAll();
+ if(isReview()||!['saturday','sunday'].includes(day)||!['defense','offense'].includes(section)||!Number.isInteger(index)||index<0||index>=15)return false;
+ const d=state.weeks[selectedWeek][day],p=state.players.find(x=>x.id===pid);if(!p)return false;
+ const occupant=d[section]?.[index]||null, loc=warLocation(d,pid),week=selectedWeek;
+ if(occupant===pid){pickedWarPlayer="";renderAll();return true;}
+ const commit=()=>{if(isReview()||week!==selectedWeek)return;const current=state.weeks[week]?.[day];if(!current|| (current[section]?.[index]||null)!==occupant||!state.players.some(x=>x.id===pid)){toast('編成已變更，請重新選擇');return;}
+ const source=warLocation(current,pid);if((source?.section||'')!==(loc?.section||'')||(source?.index??-1)!==(loc?.index??-1)){toast('編成已變更，請重新選擇');return;}
+ for(const key of ['defense','offense'])current[key]=Array.from({length:15},(_,i)=>current[key]?.[i]||null);
+ if(source)current[source.section][source.index]=occupant;current[section][index]=pid;state.playerArchive[p.id]=snap(p);pickedWarPlayer="";persist();renderAll();toast(source?(occupant?'已交換位置':'已移動玩家'):'已更新編成');};
+ if(occupant&&!loc){openConfirm({title:'更換玩家',message:`將「${getPlayer(occupant)?.name||'原玩家'}」更換為「${p.name}」？`,confirmText:'更換',action:commit});}else commit();return true;
 }
 function requestRemove(day,section,pid){
   const p=getPlayer(pid);
@@ -688,7 +708,7 @@ function requestRemove(day,section,pid){
 }
 function remove(day,section,pid){
   const d=state.weeks[selectedWeek]?.[day];
-  if(!d)return;
+  if(!d||isReview())return;
   d[section]=(d[section]||[]).map(x=>x===pid?null:x);
   persist();
   renderAll();
@@ -713,17 +733,17 @@ function renderSlotPicker(){
   $("slotPickerTitle").textContent=`${slotPickerDay==="saturday"?"週六":"週日"} · ${slotPickerSection==="defense"?"防守":"進攻"} · 第 ${slotPickerIndex+1} 位`;
   $("slotPickerList").innerHTML=state.players
     .filter(p=>
-      !used.has(p.id) &&
+      true &&
       (!q||norm(`${p.name} ${playerRolesText(p)} ${p.note}`).includes(q)) &&
       (!slotPickerProfession||normalizeRoles(p).includes(slotPickerProfession))
     )
     .sort((a,b)=>a.name.localeCompare(b.name,"zh-Hant"))
     .map(p=>`<button type="button" class="picker-player" data-pick-player="${esc(p.id)}">
-      <div><strong>${esc(p.name)}</strong><small>${esc(playerRolesText(p))}${p.note?` · ${esc(p.note)}`:""}</small></div>
+      <div><strong>${esc(p.name)}</strong><small>${esc(playerRolesText(p))}${p.note?` · ${esc(p.note)}`:""}</small>${used.has(p.id)?`<span class="war-status ${warLocation(d,p.id)?.section}">${warSide(warLocation(d,p.id)?.section)} ${warLocation(d,p.id)?.index+1} · 可換位</span>`:""}</div>
     </button>`).join("")||`<div class="empty">沒有可選玩家。</div>`;
 }
 function renameDay(day){const d=state.weeks[selectedWeek]?.[day];if(!d)return;const v=prompt("編成板名稱：",d.name||"");if(v===null||!v.trim())return;d.name=v.trim();persist();renderAll()}
-$("weekSelect").onchange=()=>{selectedWeek=$("weekSelect").value;renderAll()};$("backWeekBtn").onclick=()=>{selectedWeek=currentWeek();renderAll()};$("search").oninput=renderPlayers;
+$("weekSelect").onchange=()=>{selectedWeek=$("weekSelect").value;pickedWarPlayer="";renderAll()};$("backWeekBtn").onclick=()=>{selectedWeek=currentWeek();renderAll()};$("search").oninput=renderPlayers;
 function newPlayerRow(p={}){
   const roles=normalizeRoles(p);
   return`<div class="new-player-row">
@@ -840,7 +860,7 @@ $("saveProfessionsBtn").onclick=async()=>{
   });
   if(dup){alert(`職業名稱重複：${dup}`);return}
   professionList=["未設定",...vals];
-  try{await saveSharedProfessions();$("professionModal").classList.remove("show");renderPlayerEditor();toast("職業清單已更新")}
+  try{await saveSharedProfessions();$("professionModal").classList.remove("show");document.querySelectorAll("#playersModal .role-dropdown").forEach(el=>{const chosen=collectRoles(el);const wrap=document.createElement("div");wrap.innerHTML=roleDropdown(chosen);el.replaceWith(wrap.firstElementChild)});renderAll();toast("職業清單已更新")}
   catch(e){console.warn(e);alert("職業清單寫入 Firebase 失敗。")}
 };
 
@@ -915,9 +935,14 @@ function saveSinglePlayerEdit(){
   toast(`${name} 已更新`);
 }
 
+$("warDays").onclick=e=>{const b=e.target.closest('[data-war-day]');if(!b)return;activeWarDay=b.dataset.warDay;pickedWarPlayer="";renderAll();};
+$("warAvailability").onclick=()=>{availableOnly=!availableOnly;$("warAvailability").setAttribute('aria-pressed',String(availableOnly));renderPlayers();};
+$("warPlayersToggle").onclick=()=>{warPlayersCollapsed=!warPlayersCollapsed;syncWarPlayerToggle();};syncWarPlayerToggle();
+$("playerList").addEventListener('keydown',e=>{if(e.target.matches('.player')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.target.click();}});
 $("playerList").addEventListener("click",e=>{
   const more=e.target.closest("[data-player-more]");
-  if(more){e.stopPropagation();openPlayerMenu(more.dataset.playerMore,more)}
+  if(more){e.stopPropagation();openPlayerMenu(more.dataset.playerMore,more);return;}
+  const row=e.target.closest('[data-player]');if(!row||isReview())return;pickedWarPlayer=pickedWarPlayer===row.dataset.player?"":row.dataset.player;renderPlayers();renderWarSelection();if(pickedWarPlayer&&matchMedia('(max-width:760px)').matches){warPlayersCollapsed=true;syncWarPlayerToggle();$("warSelection").scrollIntoView({block:'nearest'});}
 });
 $("playerMenuEdit").onclick=()=>{if(playerMenuId)openSinglePlayerEdit(playerMenuId)};
 $("saveSinglePlayerBtn").onclick=saveSinglePlayerEdit;
@@ -932,8 +957,8 @@ $("slotPickerSearch").oninput=renderSlotPicker;
 $("slotPickerProfessionFilter").onchange=()=>{slotPickerProfession=$("slotPickerProfessionFilter").value;renderSlotPicker()};
 $("slotPickerList").onclick=e=>{
   const b=e.target.closest("[data-pick-player]");if(!b)return;
-  assign(slotPickerDay,slotPickerSection,slotPickerIndex,b.dataset.pickPlayer);
   $("slotPickerModal").classList.remove("show");
+  assign(slotPickerDay,slotPickerSection,slotPickerIndex,b.dataset.pickPlayer);
 };
 
 document.addEventListener("change",e=>{
@@ -950,7 +975,8 @@ $("confirmDeleteOkBtn").onclick=async()=>{
   closeConfirm();
   if(action)await action();
 };
-document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>$(b.dataset.close).classList.remove("show"));document.querySelectorAll(".modal").forEach(m=>m.onclick=e=>{if(e.target===m)m.classList.remove("show")});
+document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>$(b.dataset.close).classList.remove("show"));document.querySelectorAll(".modal").forEach(m=>m.onclick=e=>{if(e.target===m&&m.id==='slotPickerModal')m.classList.remove("show")});
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;const top=[...document.querySelectorAll('.modal.show')].at(-1);if(!top)return;if(top.id==='confirmDeleteModal')closeConfirm();else if(top.id==='slotPickerModal')top.classList.remove('show');else if(confirm('放棄尚未儲存的修改？'))top.classList.remove('show');});
 function cell(v){return`<Cell><Data ss:Type="String">${esc(v)}</Data></Cell>`}function sheet(name,h,r){return`<Worksheet ss:Name="${esc(name)}"><Table><Row>${h.map(cell).join("")}</Row>${r.map(x=>`<Row>${x.map(cell).join("")}</Row>`).join("")}</Table></Worksheet>`}
 $("exportBtn").onclick=()=>{state.weeks[selectedWeek]=ensureWeek(state.weeks[selectedWeek],selectedWeek);const w=state.weeks[selectedWeek],rows=[];[["週六",selectedWeek,w.saturday],["週日",addDays(selectedWeek,1),w.sunday]].forEach(([day,date,d])=>[["防守",d.defense],["進攻",d.offense]].forEach(([side,a])=>Array.from({length:15},(_,i)=>{const p=getPlayer((a||[])[i]);rows.push([day,date,"20:30",side,i+1,p?.name||"",p?playerRolesText(p):"",d.name||""])})));const xml=`<?xml version="1.0"?><?mso-application progid="Excel.Sheet"?><Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">${sheet("百業戰",["星期","日期","時間","組別","位置","玩家","職業","編成名稱"],rows)}</Workbook>`;const blob=new Blob(["\ufeff",xml],{type:"application/vnd.ms-excel"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=`百業戰_${selectedWeek}.xls`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),500)};
 const themeBtn=$("themeToggleBtn");function applyTheme(t){document.documentElement.dataset.theme=t;try{localStorage.setItem("registration_theme",t);localStorage.setItem("wwm-home-theme-v2",t)}catch(e){}themeBtn.textContent=t==="light"?"☾ 夜間":"☀ 白天"}applyTheme(document.documentElement.dataset.theme||"dark");themeBtn.onclick=()=>applyTheme(document.documentElement.dataset.theme==="light"?"dark":"light");
@@ -965,4 +991,5 @@ selectedWeek=normalizeWeekKey(selectedWeek);
 loadSharedProfessions().finally(()=>renderAll());
 initFirebase();
 </script>
+<script>if(location.protocol==='file:'){document.querySelectorAll('a[href="5人競速"],a[href="10人競速"],a[href="百業戰"]').forEach(a=>a.setAttribute('href',a.getAttribute('href')+'.html'));}</script>
 </body></html>
