@@ -19726,10 +19726,9 @@ html[data-theme="light"] .pve-signup-method-icon{color:#3268b7;background:#e7eff
                       <div class="member-inline-row">
                         <span class="role-badge ${rolePillClass(member)}" ${rolePillStyle(member)}>${roleColoredText(member)}</span>
                         <span class="member-name" title="${escapeHtml(member.name)}" data-full-name="${escapeHtml(member.name)}">
-                          ${escapeHtml(member.name)}${isSelf ? "（你）" : ""}
+                          ${escapeHtml(member.name)}${isSelf ? `<span class="member-self-marker">（你）</span>` : ""}
                         </span>
                         ${hasTag ? `<button type="button" class="member-tag-inline" title="點擊查看標籤說明" data-action="view-member-tag" data-tag-payload="${memberTagPayload}">${escapeHtml(memberTagText)}</button>` : ``}
-                        <button type="button" class="name-view-btn" style="display:none;" data-action="view-member-name" data-name="${escapeHtml(member.name)}">全名</button>
                       </div>
                     </div>
 
@@ -22242,6 +22241,16 @@ html body .app-workspace .member-menu.open{position:relative !important;z-index:
 <style id="pve-delete-feedback-layer">
 html body #pveDialogRoot{z-index:1000300 !important;}
 html body #pveToastStack{z-index:1000400 !important;}
+</style>
+<style id="pve-member-name-wrap-fix">
+html body .app-workspace .slot-card .member {height:auto!important;max-height:none!important;gap:6px!important;}
+html body .app-workspace .slot-card .member .member-left {flex:1 1 0!important;min-width:0!important;max-width:none!important;overflow:visible!important;}
+html body .app-workspace .slot-card .member .member-inline-row {display:flex!important;flex-wrap:wrap!important;align-items:center!important;justify-content:flex-start!important;gap:4px 6px!important;min-width:0!important;overflow:visible!important;}
+html body .app-workspace .slot-card .member .member-inline-row .member-name {flex:0 1 auto!important;min-width:0!important;max-width:100%!important;width:auto!important;white-space:normal!important;overflow:visible!important;overflow-wrap:anywhere!important;word-break:normal!important;text-overflow:clip!important;line-height:1.4!important;}
+html body .app-workspace .slot-card .member .member-self-marker {white-space:nowrap;font-size:.84em;}
+html body .app-workspace .slot-card .member .member-tag-inline {flex:0 1 auto!important;max-width:100%!important;min-width:0!important;margin:0!important;}
+html body .app-workspace .slot-card .member .name-view-btn {display:none!important;}
+html body .app-workspace .slot-card .member .member-menu {flex-shrink:0!important;}
 </style>
 </body>
 </html>
