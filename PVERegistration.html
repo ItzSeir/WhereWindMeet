@@ -15527,7 +15527,7 @@ html[data-theme="light"] .pve-signup-method-icon{color:#3268b7;background:#e7eff
     function roleColoredText(member){
       const prefs=rolePreferencesOf(member);
       if(!prefs.length)return escapeHtml(formattedRoles(member));
-      return `<span class="role-color-group">${prefs.map(role=>`<span class="role-text ${roleClass(role)}">${escapeHtml(role)}</span>`).join('<span class="role-text-slash">/</span>')}</span>`;
+      return `<span class="role-color-group">${prefs.map(role=>`<span class="role-text ${roleClass(role)}">${escapeHtml(role)}</span>`).join('<span class="role-text-divider" aria-hidden="true"></span>')}</span>`;
     }
 
     function teamTypeClass(slotOrTeamType){
@@ -22204,8 +22204,9 @@ html[data-theme="light"] .role-picker-choice.selected .role-picker-rank{color:#f
 <style id="role-badge-separated-v3">
 html body .role-badge.role-segmented,html body .my-team-meta .role-text-preview{display:inline-flex!important;align-items:center;white-space:nowrap;background:transparent!important;border:0!important;padding:0!important;box-shadow:none!important;flex-shrink:0;}
 html body .role-color-group{display:inline-flex!important;align-items:stretch;vertical-align:middle;white-space:nowrap;gap:0!important;padding:0!important;margin:0!important;border:1px solid rgba(148,163,184,.24)!important;border-radius:999px!important;overflow:hidden;background:transparent!important;line-height:1.25;font-size:inherit!important;}
-html body .role-color-group .role-text,html body .role-color-group .role-text-slash{display:inline-flex!important;align-items:center;justify-content:center;padding:4px 6px!important;margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;font-size:inherit!important;font-weight:800!important;line-height:1.25!important;}
-html body .role-color-group .role-text-slash{padding:4px 2px!important;color:var(--muted)!important;background:linear-gradient(90deg,var(--first-role-bg) 50%,var(--last-role-bg) 50%)!important;}
+html body .role-color-group .role-text{display:inline-flex!important;align-items:center;justify-content:center;padding:4px 6px!important;margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;font-size:inherit!important;font-weight:800!important;line-height:1.25!important;}
+html body .role-color-group .role-text-divider{display:block!important;align-self:stretch;width:1px;flex:0 0 1px;padding:0!important;margin:0!important;background:rgba(148,163,184,.40)!important;}
+html[data-theme="light"] body .role-color-group .role-text-divider{background:rgba(71,85,105,.28)!important;}
 html body .role-color-group .role-text.role-dps{color:#8fc0ff!important;background:rgba(96,165,250,.20)!important;}
 html body .role-color-group:has(> .role-dps:first-child){--first-role-bg:rgba(96,165,250,.20);}
 html body .role-color-group:has(> .role-dps:last-child){--last-role-bg:rgba(96,165,250,.20);}
