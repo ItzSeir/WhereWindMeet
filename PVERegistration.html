@@ -14933,7 +14933,7 @@ html[data-theme="light"] .pve-signup-method-icon{color:#3268b7;background:#e7eff
           };
           grid.appendChild(btn);
         });
-        element.querySelector('.role-picker-result').textContent=prefs.length===0?'尚未選擇主職業':`① ${prefs[0]}${prefs[1]?`　·　② ${prefs[1]}`:'　 · 可再選一個備選職業'}`;
+        element.querySelector('.role-picker-result').innerHTML=prefs.length===0?'尚未選擇主職業':roleColoredText(prefs)+(prefs.length===1?'　· 可再選一個備選職業':'');
       };
       paint();
     }
@@ -15518,33 +15518,16 @@ html[data-theme="light"] .pve-signup-method-icon{color:#3268b7;background:#e7eff
       return "role-heal";
     }
 
-    // 雙職業 Pill 採 50% 第一志願 + 50% 第二志願的單一混合色。
-    // 只影響顯示顏色，不影響角色志願順序、隊伍配置或 Firebase 資料。
-    const ROLE_PILL_COLORS = {
-      "輸出": {base:[96,165,250], dark:[143,192,255], light:[36,91,158]},
-      "治療": {base:[139,92,246], dark:[201,184,255], light:[103,64,166]},
-      "承傷": {base:[245,158,11], dark:[255,195,107], light:[150,89,15]},
-      "增益": {base:[45,212,191], dark:[45,212,191], light:[15,118,110]}
-    };
-    function mixPillRgb(first,second,firstWeight=.50){
-      return first.map((channel,i)=>Math.round(channel*firstWeight+second[i]*(1-firstWeight)));
-    }
-    function hexPillRgb(rgb){return '#'+rgb.map(n=>n.toString(16).padStart(2,'0')).join('');}
+    // 雙職業以各自職業文字顏色顯示，保留志願順序。
     function rolePillClass(member){
       const prefs=rolePreferencesOf(member);
-      return roleClass(prefs[0]||member?.role)+(prefs.length===2?' role-blended':'');
+      return 'role-segmented';
     }
-    function rolePillStyle(member){
+    function rolePillStyle(member){return '';}
+    function roleColoredText(member){
       const prefs=rolePreferencesOf(member);
-      if(prefs.length!==2)return '';
-      const a=ROLE_PILL_COLORS[prefs[0]],b=ROLE_PILL_COLORS[prefs[1]];
-      if(!a||!b)return '';
-      const base=mixPillRgb(a.base,b.base);
-      const dark=mixPillRgb(a.dark,b.dark);
-      const light=mixPillRgb(a.light,b.light);
-      const lightBackground=base.map(v=>Math.round(255*.90+v*.10));
-      const lightBorder=base.map(v=>Math.round(255*.70+v*.30));
-      return `style="--role-mix-text:${hexPillRgb(dark)};--role-mix-bg:rgba(${base.join(',')},.16);--role-mix-border:rgba(${base.join(',')},.36);--role-mix-light-text:${hexPillRgb(light)};--role-mix-light-bg:${hexPillRgb(lightBackground)};--role-mix-light-border:${hexPillRgb(lightBorder)}"`;
+      if(!prefs.length)return escapeHtml(formattedRoles(member));
+      return `<span class="role-color-group">${prefs.map(role=>`<span class="role-text ${roleClass(role)}">${escapeHtml(role)}</span>`).join('<span class="role-text-slash">/</span>')}</span>`;
     }
 
     function teamTypeClass(slotOrTeamType){
@@ -18755,7 +18738,7 @@ html[data-theme="light"] .pve-signup-method-icon{color:#3268b7;background:#e7eff
           </div>
           <div class="my-team-meta">
             <span>${count}/${maxPeople} 人</span>
-            <span>${escapeHtml(formattedRoles(member))}</span>
+            <span class="role-text-preview">${roleColoredText(member)}</span>
             ${state === "blackwork" ? `<span>不佔名額</span>` : isProtectedTeam(slot) ? `<span>團長確認</span>` : ``}
           </div>
           <div class="my-team-go">查看隊伍 →</div>
@@ -19711,7 +19694,7 @@ html[data-theme="light"] .pve-signup-method-icon{color:#3268b7;background:#e7eff
                       ${pendingMembers.map(member => `
                         <div class="pending-review-item">
                           <div class="pending-review-person">
-                            <span class="role-badge ${rolePillClass(member)}" ${rolePillStyle(member)}>${escapeHtml(formattedRoles(member))}</span>
+                            <span class="role-badge ${rolePillClass(member)}" ${rolePillStyle(member)}>${roleColoredText(member)}</span>
                             <span>${escapeHtml(member.name)}</span>
                           </div>
                           <div class="pending-review-actions">
@@ -19741,7 +19724,7 @@ html[data-theme="light"] .pve-signup-method-icon{color:#3268b7;background:#e7eff
                   <div class="member${isSelf ? " member-self" : ""}${hasTag ? " member-tagged" : ""}">
                     <div class="member-left">
                       <div class="member-inline-row">
-                        <span class="role-badge ${rolePillClass(member)}" ${rolePillStyle(member)}>${escapeHtml(formattedRoles(member))}</span>
+                        <span class="role-badge ${rolePillClass(member)}" ${rolePillStyle(member)}>${roleColoredText(member)}</span>
                         <span class="member-name" title="${escapeHtml(member.name)}" data-full-name="${escapeHtml(member.name)}">
                           ${escapeHtml(member.name)}${isSelf ? "（你）" : ""}
                         </span>
@@ -19781,7 +19764,7 @@ html[data-theme="light"] .pve-signup-method-icon{color:#3268b7;background:#e7eff
                   </div>
                   ${blackWorkers.length ? `<div class="blackwork-list">${blackWorkers.map((worker,index)=>`
                     <div class="blackwork-person${savedName && normalizeName(worker.name)===normalizeName(savedName) ? ' blackwork-person-self' : ''}">
-                      <span class="role-badge ${rolePillClass(worker)}" ${rolePillStyle(worker)}>${escapeHtml(formattedRoles(worker))}</span>
+                      <span class="role-badge ${rolePillClass(worker)}" ${rolePillStyle(worker)}>${roleColoredText(worker)}</span>
                       <span class="blackwork-person-name" title="${escapeHtml(worker.name || '')}">${escapeHtml(worker.name || '未命名')}</span>
                       <button type="button" class="blackwork-transfer" data-action="move-blackworker" data-date="${dateKey}" data-slot="${slotIndex}" data-worker="${index}" aria-label="轉移黑工 ${escapeHtml(worker.name || '')}，或轉為正式隊員" title="移動／轉為正式隊員">轉移</button>
                       <button type="button" class="blackwork-remove" data-action="remove-blackworker" data-date="${dateKey}" data-slot="${slotIndex}" data-worker="${index}" aria-label="移除黑工 ${escapeHtml(worker.name || '')}" title="取消黑工報名">×</button>
@@ -22219,18 +22202,35 @@ html[data-theme="light"] .role-picker-choice .role-picker-rank{color:#536985;bac
 html[data-theme="light"] .role-picker-choice.selected .role-picker-rank{color:#fff;background:#537ac5}
 @media(max-width:650px){.role-picker-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.batch-player-row{grid-template-columns:minmax(0,1fr) 38px}.batch-player-row .batch-name-input{grid-column:1/2}.batch-player-row .role-order-picker{grid-column:1/-1;grid-row:2}.batch-player-row .batch-remove-btn{grid-column:2;grid-row:1}}
 </style>
-<style id="role-badge-weighted-blend-v1">
-/* Two roles: one equal blend, 50% first preference + 50% second. */
-.role-badge.role-blended{
-  color:var(--role-mix-text) !important;
-  background:var(--role-mix-bg) !important;
-  border-color:var(--role-mix-border) !important;
-}
-html[data-theme="light"] .role-badge.role-blended{
-  color:var(--role-mix-light-text) !important;
-  background:var(--role-mix-light-bg) !important;
-  border-color:var(--role-mix-light-border) !important;
-}
+<style id="role-badge-separated-v3">
+html body .role-badge.role-segmented,html body .my-team-meta .role-text-preview{display:inline-flex!important;align-items:center;white-space:nowrap;background:transparent!important;border:0!important;padding:0!important;box-shadow:none!important;flex-shrink:0;}
+html body .role-color-group{display:inline-flex!important;align-items:stretch;vertical-align:middle;white-space:nowrap;gap:0!important;padding:0!important;margin:0!important;border:1px solid rgba(148,163,184,.24)!important;border-radius:999px!important;overflow:hidden;background:transparent!important;line-height:1.25;font-size:inherit!important;}
+html body .role-color-group .role-text,html body .role-color-group .role-text-slash{display:inline-flex!important;align-items:center;justify-content:center;padding:4px 6px!important;margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;font-size:inherit!important;font-weight:800!important;line-height:1.25!important;}
+html body .role-color-group .role-text-slash{padding:4px 2px!important;color:var(--muted)!important;background:linear-gradient(90deg,var(--first-role-bg) 50%,var(--last-role-bg) 50%)!important;}
+html body .role-color-group .role-text.role-dps{color:#8fc0ff!important;background:rgba(96,165,250,.20)!important;}
+html body .role-color-group:has(> .role-dps:first-child){--first-role-bg:rgba(96,165,250,.20);}
+html body .role-color-group:has(> .role-dps:last-child){--last-role-bg:rgba(96,165,250,.20);}
+html[data-theme="light"] body .role-color-group .role-text.role-dps{color:#245b9e!important;background:#eaf3ff!important;}
+html[data-theme="light"] body .role-color-group:has(> .role-dps:first-child){--first-role-bg:#eaf3ff;}
+html[data-theme="light"] body .role-color-group:has(> .role-dps:last-child){--last-role-bg:#eaf3ff;}
+html body .role-color-group .role-text.role-heal{color:#c9b8ff!important;background:rgba(139,92,246,.20)!important;}
+html body .role-color-group:has(> .role-heal:first-child){--first-role-bg:rgba(139,92,246,.20);}
+html body .role-color-group:has(> .role-heal:last-child){--last-role-bg:rgba(139,92,246,.20);}
+html[data-theme="light"] body .role-color-group .role-text.role-heal{color:#6740a6!important;background:#f1ebff!important;}
+html[data-theme="light"] body .role-color-group:has(> .role-heal:first-child){--first-role-bg:#f1ebff;}
+html[data-theme="light"] body .role-color-group:has(> .role-heal:last-child){--last-role-bg:#f1ebff;}
+html body .role-color-group .role-text.role-tank{color:#ffc36b!important;background:rgba(245,158,11,.19)!important;}
+html body .role-color-group:has(> .role-tank:first-child){--first-role-bg:rgba(245,158,11,.19);}
+html body .role-color-group:has(> .role-tank:last-child){--last-role-bg:rgba(245,158,11,.19);}
+html[data-theme="light"] body .role-color-group .role-text.role-tank{color:#96590f!important;background:#fff3df!important;}
+html[data-theme="light"] body .role-color-group:has(> .role-tank:first-child){--first-role-bg:#fff3df;}
+html[data-theme="light"] body .role-color-group:has(> .role-tank:last-child){--last-role-bg:#fff3df;}
+html body .role-color-group .role-text.role-buff{color:#2dd4bf!important;background:rgba(45,212,191,.20)!important;}
+html body .role-color-group:has(> .role-buff:first-child){--first-role-bg:rgba(45,212,191,.20);}
+html body .role-color-group:has(> .role-buff:last-child){--last-role-bg:rgba(45,212,191,.20);}
+html[data-theme="light"] body .role-color-group .role-text.role-buff{color:#0f766e!important;background:#e6f8f5!important;}
+html[data-theme="light"] body .role-color-group:has(> .role-buff:first-child){--first-role-bg:#e6f8f5;}
+html[data-theme="light"] body .role-color-group:has(> .role-buff:last-child){--last-role-bg:#e6f8f5;}
 </style>
 <style id="pve-member-delete-menu-fix">
 html body .app-workspace .slot-card:has(.member-menu.open),
