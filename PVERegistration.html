@@ -18771,6 +18771,8 @@ html[data-theme="light"] .pve-signup-method-icon{color:#3268b7;background:#e7eff
         slots.forEach((slot, slotIndex) => {
           if(!teamTypeMatchesFilter(slot)) return;
           if(!memberMatchesSearch(slot)) return;
+          const startAt = getSlotStartDateTime(dateKey, slot);
+          if(getSlotStatus(slot)==="取消" || !startAt || startAt.getTime() <= Date.now()) return;
 
           const confirmedMembers = Array.isArray(slot.members) ? slot.members : [];
           const pendingMembers = getPendingMembers(slot);
@@ -18835,7 +18837,7 @@ html[data-theme="light"] .pve-signup-method-icon{color:#3268b7;background:#e7eff
             ${waiting.length ? `<span class="pending">待確認 ${waiting.length}</span>` : ""}
             ${getBlackWorkers(slot).length ? `<span class="blackwork-preview-stat">黑工 ${getBlackWorkers(slot).length}</span>` : ""}
           </div>
-          <div class="team-intro-go">前往報名 →</div>
+          <div class="team-intro-go">${missing.isFull ? "查看名單 →" : getSignupTimingState(dateKey,slot).state === "closed" ? "報名截止 · 查看 →" : `缺 ${Math.max(0,maxPeople-confirmedCount)} 人 · 前往報名 →`}</div>
         </button>`;
       }).join("");
 
@@ -19560,7 +19562,7 @@ html[data-theme="light"] .pve-signup-method-icon{color:#3268b7;background:#e7eff
             const mobileFirstMember = String(members[0]?.name || "").trim();
             const mobileLeaderText = mobileFirstMember ? escapeHtml(mobileFirstMember) : "尚無隊長";
             const mobileWaiting = pendingMembers.length;
-            const mobileStateText = isSlotCancelled ? "已取消" : members.length >= maxPeople ? "已滿" : mobileWaiting > 0 ? `待確認 ${mobileWaiting}` : members.length > 0 ? "招募中" : "待招募";
+            const mobileStateText = isSlotCancelled ? "已取消" : signupTiming.diffMs !== null && signupTiming.diffMs <= 0 ? "已到開團時間" : isSignupClosed ? "報名截止" : members.length >= maxPeople ? "已滿" : signupTiming.state === "warning" ? `剩 ${signupTiming.minutesUntil} 分鐘` : mobileWaiting > 0 ? `待確認 ${mobileWaiting}` : members.length > 0 ? `缺 ${maxPeople-members.length} 人` : "待招募";
             const slotCardClass = `${slotCardBaseClass} ${normalizeSlot(slot).teamType === "天賦團" ? "category-talent" : normalizeSlot(slot).teamType === "競速團" ? "category-speed" : normalizeSlot(slot).teamType === "爬塔" ? "category-tower" : "category-normal"}${isSlotCancelled ? " cancelled-slot" : ""}${mobileTeamIsOpen ? " mobile-team-expanded" : " mobile-team-collapsed"}`;
 
             html += `
@@ -19618,7 +19620,7 @@ html[data-theme="light"] .pve-signup-method-icon{color:#3268b7;background:#e7eff
                   <div class="slot-top-right">
                     <div class="slot-badges">
                       <span class="badge ${status.cls}">
-                        ${isSlotCancelled ? "已取消" : (forceHeal && members.length < maxPeople ? "保留治療位" : status.text)}
+                        ${isSlotCancelled ? "已取消" : signupTiming.diffMs !== null && signupTiming.diffMs <= 0 ? "已到開團時間" : isSignupClosed ? "報名截止" : signupTiming.state === "warning" ? `剩 ${signupTiming.minutesUntil} 分鐘` : (forceHeal && members.length < maxPeople ? "保留治療位" : status.text)}
                       </span>
                     </div>
 
@@ -19679,7 +19681,7 @@ html[data-theme="light"] .pve-signup-method-icon{color:#3268b7;background:#e7eff
 
                 ${isProtectedTeam(slot) ? `
                   <div class="protected-flow-note">
-                    <span><strong>競速審核</strong>｜啟用 PIN 的隊伍需由團長確認</span>
+                    <span><strong>團長審核</strong>｜正式報名需由團長確認</span>
                     <span>${pendingMembers.length} 位待確認</span>
                   </div>
                 ` : ``}
@@ -20074,6 +20076,7 @@ html[data-theme="light"] .pve-signup-method-icon{color:#3268b7;background:#e7eff
       if(scheduleUnsubscribe) scheduleUnsubscribe();
       const activeQuery = query(collection(db, CONFIG.collectionName),
         where(documentId(), ">=", first), where(documentId(), "<=", last));
+      let hasRenderedSnapshot = false;
       scheduleUnsubscribe = onSnapshot(activeQuery, {includeMetadataChanges:true}, async snapshot => {
         if(generation !== scheduleGeneration) return;
         const nextData = {};
@@ -20084,8 +20087,12 @@ html[data-theme="light"] .pve-signup-method-icon{color:#3268b7;background:#e7eff
             nextData[item.id] = data;
           }
         });
-        globalData = nextData;
-        render();
+        // Metadata-only changes (cache/server acknowledgement) should not rebuild every card.
+        if(!hasRenderedSnapshot || snapshot.docChanges().length){
+          globalData = nextData;
+          hasRenderedSnapshot = true;
+          render();
+        }
         if(!snapshot.metadata.fromCache && !snapshot.metadata.hasPendingWrites){
           try { await initializeVisibleDates(snapshot); }
           catch(error){ console.error("日期初始化失敗", error); }
@@ -20105,7 +20112,10 @@ html[data-theme="light"] .pve-signup-method-icon{color:#3268b7;background:#e7eff
     document.getElementById("refreshBtn").onclick = () => subscribeSchedule(true);
     subscribeSchedule();
     // Only change the listener when the date rolls over; no recurring database polling.
-    setInterval(() => { if(scheduleWindowKey) subscribeSchedule(); }, 60000);
+    setInterval(() => {
+      if(scheduleWindowKey) subscribeSchedule();
+      if(!document.hidden && !isRendering) renderSelectedDayIntro();
+    }, 60000);
     document.addEventListener("visibilitychange", () => {
       if(!document.hidden && scheduleWindowKey) subscribeSchedule();
     });
