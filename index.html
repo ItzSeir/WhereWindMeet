@@ -1630,6 +1630,71 @@ body[data-site-page="index"] .is-focused-week .focus-current-time-label{
 }
 </style>
 
+<style id="seir-credit-pill-style">
+  /* Quiet, non-interactive creator credit; follows the site's theme. */
+  body > .seir-credit-pill {
+    position: fixed;
+    z-index: 90;
+    right: calc(16px + env(safe-area-inset-right, 0px));
+    bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    width: max-content;
+    max-width: calc(100vw - 24px);
+    min-width: 0;
+    margin: 0;
+    padding: 6px 11px;
+    box-sizing: border-box;
+    border-radius: 999px;
+    border: 1px solid var(--ui-line-strong, var(--line, rgba(142, 168, 215, .28)));
+    background: var(--ui-panel, #111930);
+    background: color-mix(in srgb, var(--ui-panel, #111930) 94%, transparent);
+    color: var(--ui-muted, var(--muted, #a8b3cf));
+    box-shadow: 0 3px 12px rgba(0, 0, 0, .12);
+    backdrop-filter: blur(9px);
+    -webkit-backdrop-filter: blur(9px);
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.35;
+    letter-spacing: .01em;
+    white-space: nowrap;
+    pointer-events: none;
+    user-select: none;
+  }
+  body > .seir-credit-pill .seir-credit-pill__name {
+    color: var(--ui-text, var(--text, #eef2ff));
+    font-weight: 700;
+  }
+  html[data-theme="light"] body > .seir-credit-pill {
+    box-shadow: 0 3px 12px rgba(45, 64, 100, .08);
+  }
+
+  /* Leave clearance for the PVE floating create button on desktop. */
+  body[data-site-page="PVERegistration"] > .seir-credit-pill {
+    right: calc(90px + env(safe-area-inset-right, 0px));
+    bottom: calc(31px + env(safe-area-inset-bottom, 0px));
+  }
+
+  @media (max-width: 768px) {
+    body > .seir-credit-pill {
+      right: calc(10px + env(safe-area-inset-right, 0px));
+      bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+      padding: 5px 10px;
+      font-size: 10px;
+    }
+    /* Mobile PVE has a fixed bottom navigation dock. */
+    body[data-site-page="PVERegistration"] > .seir-credit-pill {
+      right: calc(12px + env(safe-area-inset-right, 0px));
+      bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+    }
+  }
+  @media print {
+    body > .seir-credit-pill { display: none; }
+  }
+</style>
 </head>
 
 <body data-site-page="index">
@@ -2672,5 +2737,6 @@ window.addEventListener('scroll', () => {
 })();
 
 </script>
+<div class="seir-credit-pill" aria-label="筱風製作"><strong class="seir-credit-pill__name">筱風</strong><span>製作</span></div>
 </body>
 </html>
