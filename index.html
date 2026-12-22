@@ -1076,7 +1076,7 @@ body[data-site-page="index"] .mobile-week-event strong{font-size:13px;font-weigh
   body[data-site-page="index"] .today-status{font-size:9px;padding:3px 6px;}
   body[data-site-page="index"] .leader-panel{grid-column:1/-1;}
   body[data-site-page="index"] .leader-list{display:grid;grid-template-columns:1fr 1fr;gap:6px;}
-  body[data-site-page="index"] .leader-item:last-child{grid-column:1/-1;}
+  body[data-site-page="index"] .leader-item-elders{grid-column:1/-1;}
   body[data-site-page="index"] .leader-item{min-width:0;}
   body[data-site-page="index"] .section{margin-top:30px;}
   body[data-site-page="index"] .section-heading{padding-bottom:12px;margin-bottom:14px;gap:10px;align-items:flex-start;}
@@ -1695,6 +1695,52 @@ body[data-site-page="index"] .is-focused-week .focus-current-time-label{
     body > .seir-credit-pill { display: none; }
   }
 </style>
+<style id="homepage-quick-icons-and-leaders-fix">
+  body[data-site-page="index"] .quick-link > .quick-link-icon,
+  body[data-site-page="index"] .quick-link > .quick-link-arrow {
+    display: grid;
+    place-items: center;
+    margin: 0;
+    line-height: 1;
+  }
+  body[data-site-page="index"] .quick-link-icon svg {
+    display: block;
+    width: 22px;
+    height: 22px;
+    flex: none;
+  }
+  body[data-site-page="index"] .quick-link > .quick-link-arrow { color: var(--accent); }
+  body[data-site-page="index"] .leader-members-plain {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 10px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    line-height: 1.55;
+    color: var(--text);
+  }
+  body[data-site-page="index"] .leader-members-plain > span { white-space: nowrap; }
+  body[data-site-page="index"] .hero-credit {
+    display:flex;
+    justify-content:flex-end;
+    align-items:center;
+    gap:7px;
+    margin-top:16px;
+    color:var(--muted);
+    font-size:11px;
+    line-height:1.5;
+  }
+  body[data-site-page="index"] .hero-credit strong {
+    color:var(--text);
+    font-weight:700;
+  }
+  @media(max-width:768px) {
+    body[data-site-page="index"] .hero-credit {margin-top:12px;font-size:10px;}
+  }
+  @media(max-width:768px) {
+    body[data-site-page="index"] .quick-link-icon svg { width: 19px; height: 19px; }
+  }
+</style>
 </head>
 
 <body data-site-page="index">
@@ -1782,13 +1828,13 @@ body[data-site-page="index"] .is-focused-week .focus-current-time-label{
           <h2>從這裡出發<span class="quick-gate-sub">常用入口</span></h2>
           <div class="quick-link-list">
             <a class="quick-link" href="PVERegistration">
-              <span class="quick-link-icon">⚔</span><span><strong>副本報名</strong><span>找隊、開團、查看目前有人隊伍</span></span><span class="quick-link-arrow">→</span>
+              <span class="quick-link-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 17.5 3 6V3h3l11.5 11.5M13 19l6-6m-3 3 4 4m-1 1 2-2M14.5 6.5 18 3h3v3l-3.5 3.5M5 14l5 5m-2.5-2.5L4 20m-1-1 2 2"/></svg></span><span><strong>副本報名</strong><span>找隊、開團、查看目前有人隊伍</span></span><span class="quick-link-arrow">→</span>
             </a>
             <a class="quick-link" href="gallery">
-              <span class="quick-link-icon">✦</span><span><strong>江湖回憶錄</strong><span>查看同門留下的照片與回憶</span></span><span class="quick-link-arrow">→</span>
+              <span class="quick-link-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m3 17 5-5 4 4 3-3 6 6"/></svg></span><span><strong>江湖回憶錄</strong><span>查看同門留下的照片與回憶</span></span><span class="quick-link-arrow">→</span>
             </a>
             <a class="quick-link" href="documentation">
-              <span class="quick-link-icon">冊</span><span><strong>百業手冊</strong><span>規則、教學與公告整理</span></span><span class="quick-link-arrow">→</span>
+              <span class="quick-link-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-2.6-2-6-2.4-9-1v14c3-1.4 6.4-1 9 1 2.6-2 6-2.4 9-1V5c-3-1.4-6.4-1-9 1Z"/><path d="M12 6v14M6 9h3m-3 4h3m6-4h3m-3 4h3"/></svg></span><span><strong>百業手冊</strong><span>規則、教學與公告整理</span></span><span class="quick-link-arrow">→</span>
             </a>
           </div>
         </div>
@@ -1809,10 +1855,11 @@ body[data-site-page="index"] .is-focused-week .focus-current-time-label{
         <div class="leader-list">
           <div class="leader-item"><span class="leader-role">社長</span><span class="leader-name">姜澈</span></div>
           <div class="leader-item"><span class="leader-role">副社長</span><span class="leader-name">花臻茵</span></div>
-          <div class="leader-item"><span class="leader-role">執法長老</span><span class="leader-members"><span class="member-tag">雙鱼</span><span class="member-tag">星天羽</span><span class="member-tag">婁震戒</span><span class="member-tag"></span></span></div>
+          <div class="leader-item leader-item-elders"><span class="leader-role">執法長老</span><span class="leader-name leader-members-plain"><span>雙鱼</span><span>星天羽</span><span>婁震戒</span></span></div>
         </div>
       </div>
     </div>
+    <div class="hero-credit"><span>網頁製作</span><strong>筱風</strong></div>
   </section>
 
   <section class="section schedule-section" id="schedule">
