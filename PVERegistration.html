@@ -14192,7 +14192,7 @@ html.bloom #plum #bTeams #activityFilterPanel .activity-filter-group .activity-f
 #plum #bTeams #days .day-head{margin-bottom:16px!important;padding:15px 18px!important;border:1px solid var(--hair)!important;background:var(--paper)!important}
 #plum #bTeams #days .day-actions{gap:0!important}
 #plum #bTeams #days .day-actions button+button{margin-left:8px!important}
-#plum #bTeams #days .day-card .slot-list{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:20px!important;align-items:start!important}
+
 #plum #bTeams #days .slot-list .slot-card{min-width:0!important;margin:0!important;box-sizing:border-box!important;width:100%!important;max-width:none!important;border-radius:16px!important;transition:border-color .24s,box-shadow .24s}
 #plum #bTeams #days .slot-list .slot-card:hover{box-shadow:0 7px 21px #12164413!important}
 #plum #bTeams #days .slot-top{border-color:var(--hair)!important}
@@ -14220,7 +14220,7 @@ html.bloom #plum #bTeams #activityFilterPanel .activity-filter-group .activity-f
 @media(max-width:1150px){
  #plum #bTeams .workspace-controls{grid-template-columns:minmax(0,1fr)!important;gap:12px!important}
 }
-@media(max-width:960px){#plum #bTeams #days .day-card .slot-list{grid-template-columns:minmax(0,1fr)!important;gap:14px!important}}
+
 @media(max-width:768px){
  #plum .app-workspace .w-tools{padding-bottom:12px;margin-bottom:11px}
  #plum .w-tools .workspace-quick-strip button.quick-strip-btn{margin-left:5px!important;padding:7px 4px!important;min-width:0!important}
@@ -14467,17 +14467,24 @@ html.bloom #plum>.seir-credit-pill:before{display:none!important}
  #plum #siteAnnouncement .noticeControls button{width:25px}
  #plum #siteAnnouncement .dispatch .noticeRead{padding:0 9px}
 }
-/* 完整隊伍最多三欄，未滿一排時保留空欄，手機依可用寬度縮小。 */
-html.bloom #plum #bTeams #days .day-card:not(.no-slots) .slot-list{
- --team-card-width:420px;
- --team-gap:20px;
+/* 按日期列表實際寬度均分一至三欄，未滿一列保留空欄。 */
+#plum #bTeams #days{--pve-columns:1}
+#plum #bTeams #days[data-team-columns="2"]{--pve-columns:2}
+#plum #bTeams #days[data-team-columns="3"]{--pve-columns:3}
+html.bloom #plum #bTeams #days > .day-card:not(.no-slots) > .slot-list{
  display:grid!important;
- width:100%!important;
- max-width:calc(3 * var(--team-card-width) + 2 * var(--team-gap))!important;
- grid-template-columns:repeat(auto-fill,minmax(0,var(--team-card-width)))!important;
- gap:var(--team-gap)!important;align-items:start!important;justify-content:start!important
+ grid-template-columns:repeat(var(--pve-columns),minmax(0,1fr))!important;
+ grid-auto-flow:row!important;
+ width:100%!important;max-width:none!important;min-width:0!important;
+ gap:20px!important;align-items:start!important;justify-content:start!important
 }
-html.bloom #plum #bTeams #days .day-card .slot-list>.slot-card{grid-column:auto!important;min-width:0;align-self:start!important}
+html.bloom #plum #bTeams #days > .day-card > .slot-list > .slot-card{
+ grid-column:auto!important;grid-row:auto!important;align-self:start!important;
+ box-sizing:border-box!important;width:100%!important;max-width:none!important;min-width:0!important
+}
+@media(max-width:960px){
+ html.bloom #plum #bTeams #days > .day-card:not(.no-slots) > .slot-list{row-gap:14px!important;justify-content:center!important}
+}
 #plum #bTeams #days .slot-card .tower-highlight-panel{display:none!important}
 #plum #bTeams #days .slot-card .tower-meta-pill{font-size:12px!important;padding:5px 9px!important}
 #plum #bTeams #days .slot-card .slot-capacity-block{margin:0!important;padding:14px 0!important}
@@ -14499,10 +14506,10 @@ html.bloom #plum #bTeams #days .day-card .slot-list>.slot-card{grid-column:auto!
  #plum #bTeams #days .slot-card .slot-actions{padding:14px 0 0!important;gap:9px!important}
  #plum #bTeams #days .slot-card .slot-actions button{padding-inline:7px!important;white-space:nowrap!important;font-size:13px!important}
 }
-@media(max-width:960px){html.bloom #plum #bTeams #days .day-card:not(.no-slots) .slot-list{row-gap:14px!important;justify-content:center!important}}
+
 
 html.bloom #plum #bTeams #days .day-card.no-slots .slot-list{display:block!important}
-html.bloom #plum #bTeams #days .day-card .slot-list>.slot-card{width:100%!important;max-width:684px!important;box-sizing:border-box}
+
 @media(max-width:768px){
  html.bloom #plum #bTeams #days .slot-card.mobile-team-expanded .slot-top,html.bloom #plum #bTeams #days .slot-card.mobile-team-expanded .slot-capacity-block{margin-left:12px!important;margin-right:12px!important}
 }
@@ -14764,6 +14771,27 @@ html.bloom #plum #bTeams #days .day-card .slot-list>.slot-card{width:100%!import
         </div>
 
         <div class="days" id="days"></div>
+        <script id="pve-team-columns">
+        (() => {
+          const days = document.getElementById('days');
+          // 420px is the minimum for adding a column. Equal tracks share the full available width.
+          function fitTeams() {
+            const width = days.clientWidth;
+            const columns = width >= 1300 ? '3' : width >= 860 ? '2' : '1';
+            if (days.dataset.teamColumns !== columns) days.dataset.teamColumns = columns;
+          }
+          fitTeams();
+          if ('ResizeObserver' in window) {
+            let lastWidth = days.clientWidth;
+            new ResizeObserver(() => {
+              if (lastWidth === days.clientWidth) return;
+              lastWidth = days.clientWidth;
+              requestAnimationFrame(fitTeams);
+            }).observe(days);
+          }
+          else window.addEventListener('resize',fitTeams);
+        })();
+        </script>
       </main>
     </section>
 
