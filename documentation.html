@@ -14,14 +14,9 @@
  root.dataset.navLayout=layout==="left"?"left":"top";
 })();
 </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800;900&family=Noto+Sans+TC:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-
-  <!-- Markdown renderer -->
-  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/dompurify/dist/purify.min.js"></script>
-
+  <script>
+  if(location.protocol!=='file:')document.write("  \u003clink rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\n  \u003clink rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>\n  \u003clink href=\"https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800;900&family=Noto+Sans+TC:wght@400;500;600;700;800;900&display=swap\" rel=\"stylesheet\">\n\n  \u003c!-- Markdown renderer -->\n  \u003cscript src=\"https://cdn.jsdelivr.net/npm/marked/marked.min.js\">\u003c/script>\n  \u003cscript src=\"https://cdn.jsdelivr.net/npm/dompurify/dist/purify.min.js\">\u003c/script>\n\n");
+  </script>
   <style>
     :root{
       --bg:#0b1020;
@@ -3795,6 +3790,72 @@ html.bloom #plum>.seir-credit-pill:before{display:none!important}
 @media(prefers-reduced-motion:no-preference){#plum #navChooser[open]{animation:ncAppear .21s ease-out}@keyframes ncAppear{from{opacity:.25;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}}
 #plum #navChooser button:focus{outline:2px solid var(--tone);outline-offset:3px}
 #plum #navChooser button:focus:not(:focus-visible){outline:0}
+</style><style id="manual-wide">html.bloom[data-theme]{--width:1960px}
+@media(min-width:1101px){
+ html.bloom[data-theme]{--gap:clamp(16px,1.46vw,34px)}
+ #plum .docFrame .layout{grid-template-columns:clamp(204px,16vw,305px) minmax(0,1fr) clamp(182px,14.2vw,282px)!important}
+ #plum .docFrame .layout>.content{padding:clamp(22px,2.05vw,44px)!important}
+ html[data-nav-layout=left] #plum .docFrame .layout{grid-template-columns:clamp(187px,14.5vw,290px) minmax(0,1fr) clamp(165px,13vw,257px)!important}
+}
+@media(min-width:769px) and (max-width:1340px){
+ html[data-nav-layout=left] #plum .docFrame .layout{display:block!important}
+ html[data-nav-layout=left] #plum .docFrame .layout>#sidebar{position:fixed!important;left:0!important;top:0!important;bottom:0!important;z-index:3100!important;max-width:330px!important;max-height:100dvh!important;overflow:auto!important;transform:translateX(-110%)!important;visibility:hidden}
+ html[data-nav-layout=left] #plum .docFrame .layout>#sidebar.open{visibility:visible;transform:none!important}
+ html[data-nav-layout=left] #plum #mobileMenuBtn,html[data-nav-layout=left] #plum .mobileDrawerHeader{display:flex!important;align-items:center;justify-content:space-between}
+ html[data-nav-layout=left] #plum .sidebarTitle{display:none!important}
+ html[data-nav-layout=left] #plum #sidebarBackdrop.show,html[data-nav-layout=left] #plum #sidebarBackdrop.open{display:block!important;z-index:3000;position:fixed;background:#080b2255}
+}
+@media(min-width:1101px) and (max-width:1340px){
+ html[data-nav-layout=left] #plum .docFrame .layout{display:grid!important;grid-template-columns:minmax(0,1fr) 180px!important}
+}
+@media(min-width:1550px){
+ #plum .docWelcome{min-height:clamp(155px,9vw,196px);padding:28px 44px}
+ #plum .docWelcome .docsToolbar{max-width:540px!important}
+ #plum #markdownBody{font-size:clamp(17px,.99vw,20px)!important}
+ #plum #docList .docName,#plum #searchInput,#plum .tocLink{font-size:clamp(15px,.85vw,18px)!important}
+ #plum #docTitle{font-size:clamp(34px,2vw,42px)!important}
+ #plum .sidebarTitle,#plum .tocTitle{font-size:19px!important}
+ #plum #docMetaPanel,#plum .breadcrumb{font-size:15px}
+ #plum #markdownBody h2{font-size:1.42em!important}
+ #plum #markdownBody h3{font-size:1.2em!important}
+ #plum .tocLink{padding-block:10px!important}
+}
+#plum #markdownBody>p,#plum #markdownBody>ol,#plum #markdownBody>ul{max-width:52em}
+#plum .content.withPractice .docHeader{padding:0!important;margin:0 0 21px!important;border:0!important}
+#plum .content.withPractice .breadcrumb,#plum .content.withPractice #docBadges{display:none!important}
+#plum .content.withPractice #docTitle{margin-top:0!important}
+#plum #markdownBody #practiceHeading{font-size:1px!important;position:absolute!important;clip-path:inset(50%);height:1px!important;width:1px!important;margin:0!important;padding:0!important}
+#plum #markdownBody.withPractice h3{padding-top:1.1em!important;border-top:1px solid var(--hair)!important;margin-bottom:8px!important}
+#plum .labLink,#plum #toPractice{font:700 14px/1.5 var(--sans);display:inline-flex;align-items:center;justify-content:center;gap:7px;background:var(--wash);color:var(--deep);border:1px solid transparent;min-height:38px;padding:7px 14px;border-radius:20px;cursor:pointer}
+#plum .labLink:before,#plum #toPractice:before{content:"";border-left:8px solid currentColor;border-top:5px solid transparent;border-bottom:5px solid transparent}
+#plum .labLink:hover,#plum #toPractice:hover{border-color:var(--tone)}
+#plum #toPractice{margin-top:12px;background:var(--tone);color:var(--on)}
+#plum #markdownBody.withPractice details{background:var(--paper2);border:1px solid var(--hair);border-radius:13px;padding:13px 18px;margin:12px 0;color:var(--ink)}
+#plum #markdownBody.withPractice summary{color:var(--deep);line-height:1.6;font-size:.95em;font-weight:700;cursor:pointer}
+#plum #markdownBody.withPractice details img{max-width:100%;height:auto;display:block}
+#plum #markdownBody.withPractice details p{margin:.6em 0}
+#plum #markdownBody.withPractice li{margin-block:8px}
+@media(max-width:540px){
+ #plum .docFrame .layout>.content{padding:18px 12px!important}
+ #plum .docWelcome{padding:18px!important}
+ #plum #docMetaPanel .docMetaItem{font-size:12px}
+ #plum #markdownBody{font-size:15px!important}
+}
+@media print{#teamPractice,#plum .labLink,#plum #toPractice{display:none!important}}
+@media(min-width:769px) and (max-width:1340px){
+ html[data-nav-layout=left] #plum #mobileMenuBtn{min-width:80px;width:auto!important;height:43px!important;background:var(--tone)!important;color:var(--on)!important;border-radius:24px;padding:8px!important;white-space:nowrap}
+ html[data-nav-layout=left] #plum .docWelcome .docsToolbar{width:57%!important;gap:7px}
+ html[data-nav-layout=left] #plum #sidebar .mobileDrawerSearch{display:block!important}
+}
+#plum .docFrame #toPractice[hidden]{display:none!important}
+#plum .content.withPractice #docMetaPanel .docMetaItem:nth-child(2),#plum .content.withPractice #docMetaPanel .docMetaItem:nth-child(n+5){display:none!important}
+@media(max-width:1100px){html.bloom body#plum.practising[data-site-page]>.seir-credit-pill{visibility:hidden!important}}
+@media(min-width:769px) and (max-width:1340px){
+ html[data-nav-layout=left] #plum .docFrame .layout>#sidebar{height:100vh!important;max-height:100vh!important;border-radius:0 18px 18px 0!important;padding:20px!important}
+ html[data-nav-layout=left] #plum #sidebar .mobileDrawerHeader{margin:0 0 18px;line-height:1.5;font-weight:800}
+ html[data-nav-layout=left] #plum #mobileDrawerClose{width:38px;height:38px;font-size:21px;border-radius:50%;background:var(--paper2);border:1px solid var(--hair);color:var(--ink)}
+ html[data-nav-layout=left] #plum #mobileDrawerSearchInput{width:100%;height:43px;padding:0 14px;font-size:15px;border-radius:12px;background:var(--paper2);border:1px solid var(--hair);color:var(--ink);margin-bottom:15px}
+}
 </style></head>
 
 <body id="plum" class="wherewindmeet-docs-page" data-site-page="documentation"><header id="floatingNav" class="mist-bar"><div class="mist-line"><a class="mist-word" href="index" aria-label="夢回花深處首頁"><svg class="b-flower" viewBox="-24 -24 48 48" aria-hidden="true"><g transform="rotate(0)"><path fill="currentColor" d="M0 -2C-17-11-7-23-2-20L0-18L2-20C8-23 16-11 0-2"/><path d="M0-4V-10" stroke="var(--paper)" stroke-width="1.2"/><circle cy="-10" r="1.4" fill="var(--paper)"/></g><g transform="rotate(72)"><path fill="currentColor" d="M0 -2C-17-11-7-23-2-20L0-18L2-20C8-23 16-11 0-2"/><path d="M0-4V-10" stroke="var(--paper)" stroke-width="1.2"/><circle cy="-10" r="1.4" fill="var(--paper)"/></g><g transform="rotate(144)"><path fill="currentColor" d="M0 -2C-17-11-7-23-2-20L0-18L2-20C8-23 16-11 0-2"/><path d="M0-4V-10" stroke="var(--paper)" stroke-width="1.2"/><circle cy="-10" r="1.4" fill="var(--paper)"/></g><g transform="rotate(216)"><path fill="currentColor" d="M0 -2C-17-11-7-23-2-20L0-18L2-20C8-23 16-11 0-2"/><path d="M0-4V-10" stroke="var(--paper)" stroke-width="1.2"/><circle cy="-10" r="1.4" fill="var(--paper)"/></g><g transform="rotate(288)"><path fill="currentColor" d="M0 -2C-17-11-7-23-2-20L0-18L2-20C8-23 16-11 0-2"/><path d="M0-4V-10" stroke="var(--paper)" stroke-width="1.2"/><circle cy="-10" r="1.4" fill="var(--paper)"/></g><circle r="3.2" fill="currentColor"/></svg><strong>夢回花深處</strong></a><nav aria-label="主要導覽" class="mist-links"><a href="index" aria-label="首頁"><span>首頁</span><b>首頁</b></a><a href="PVERegistration" aria-label="副本報名"><span>副本報名</span><b>副本</b></a><a href="gallery" aria-label="江湖回憶錄"><span>江湖回憶錄</span><b>回憶錄</b></a><a href="activities" aria-label="歷屆活動"><span>歷屆活動</span><b>活動</b></a><a href="documentation" aria-current="page" aria-label="手冊"><span>手冊</span><b>手冊</b></a></nav><div class="mist-actions"><button type="button" data-layout="left" aria-label="選擇導航列位置" title="選擇導航列位置"><svg aria-hidden="true" class="mist-left" viewBox="0 0 24 24"><path d="M4 3.5h16a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-15a1 1 0 0 1 1-1ZM9 4v16"/></svg></button><button type="button" data-night aria-label="切換顯示模式" id="themeToggleBtn"><svg aria-hidden="true" class="mist-sun" viewBox="0 0 24 24"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2m12-12 2-2"/></svg><svg aria-hidden="true" class="mist-moon" viewBox="0 0 24 24"><path d="M21 14a9.3 9.3 0 0 1-11-11 9.45 9.45 0 1 0 11 11ZM18 3v6M15 6h6"/></svg></button></div></div></header>
@@ -3869,7 +3930,7 @@ html.bloom #plum>.seir-credit-pill:before{display:none!important}
  });
  function offerChoice(){
    if(!desktop.matches){if(panel.open)panel.close();return}
-   if(!prompted&&!savedChoice()&&!document.querySelector('dialog[open]'))openChooser();
+   if(location.protocol!=='file:'&&!prompted&&!savedChoice()&&!document.querySelector('dialog[open]'))openChooser();
  }
  if(desktop.addEventListener)desktop.addEventListener('change',offerChoice);
  else desktop.addListener(offerChoice);
@@ -3899,7 +3960,7 @@ html.bloom #plum>.seir-credit-pill:before{display:none!important}
     <img id="imageLightboxImage" alt="放大圖片">
   </div>
 
-  <div class="docWelcome"><div class="guideTitle"><div>夢回花深處　·　百業指南</div><h1>使用手冊</h1></div><div class="docsToolbar" role="search" aria-label="手冊搜尋">
+  <div class="docWelcome"><div class="guideTitle"><div>夢回花深處　·　百業指南</div><h1>使用手冊</h1><button type="button" hidden id="toPractice">副本組隊練習</button></div><div class="docsToolbar" role="search" aria-label="手冊搜尋">
     <button class="mobileMenuBtn" id="mobileMenuBtn" type="button" aria-label="開啟文章列表">文章列表</button>
     <div class="searchWrap">
       <span class="searchIcon"><svg viewBox="0 0 24 24" class="b-icon"><circle cx="10" cy="10" r="7"/><path d="M16 16l5 5"/></svg></span>
@@ -4166,11 +4227,33 @@ html.bloom #plum>.seir-credit-pill:before{display:none!important}
       return base || `section-${index}`;
     }
 
+    const pveName="02-副本組隊頁面手冊.md";
+    const pveArticle="---\ntitle: 副本組隊頁面手冊\ncategory: 副本報名教學\nauthor: 筱風\ntags:\n  - 副本報名\naliases:\n  - 必看\n  - 互動教學\n  - 批量報名\n  - 取消報名\npills:\n  - 操作指南\npillColor: gold\ncreated: 2026-07-20\nupdated: 2026-12-29\npinned: false\nnew: false\norder: 1\npractice: pve\n---\n\n# 副本組隊頁面手冊\n\n## 操作速查\n\n想跟現有的團，先選日期，再看開團時間、團類型、人數和缺少的職業。手機上點一下隊伍就能展開名單。第一次參加可以直接按「立即報名」，填寫角色名稱、選職業，再按「確認」。\n\n正式報名時可依意願選 1 至 2 個職業，第一個是主職業。練習場先用單一職業示範。\n\n普通團和爬塔可直接報名。天賦團與競速團要等團長確認，送出申請後請查看自己在待確認名單還是正式名單。已領獎、只想幫忙時，請使用「黑工／補位報名」，不佔正式名額。\n\n### 1. 建立隊伍\n\n1. 選好日期，按「＋ 新增隊伍」，也可以從當天的「＋ 新增時間」開始。\n2. 核對日期、團隊人數、團類型、最低補師和時間。爬塔還要選起始層、結束層和難度。\n3. 按「新增」，在當天的清單找到新隊伍。**建隊後還要報名**，請按「立即報名」或「快速報名」，確認名字出現在名單裡。\n\n\u003cdetails>\u003csummary>查看建隊流程截圖\u003c/summary>\n\u003cimg loading=\"lazy\" alt=\"選擇建立隊伍的入口\" src=\"https://itzseir.github.io/WhereWindMeet/data/wherewindmeet-docs/2/5.png\">\n\u003cimg loading=\"lazy\" alt=\"設定日期、時間與隊伍類型\" src=\"https://itzseir.github.io/WhereWindMeet/data/wherewindmeet-docs/2/6.png\">\n\u003cimg loading=\"lazy\" alt=\"在新隊伍中報名\" src=\"https://itzseir.github.io/WhereWindMeet/data/wherewindmeet-docs/2/7.png\">\n\u003c/details>\n\n### 2. 快速報名\n\n打開「我的資料」，填入遊戲角色名稱，依偏好選擇常用職業並儲存。在想加入的隊伍按「快速報名」，系統會帶入已儲存的資料。看到「快速申請」時，還要等團長確認。\n\n如果按鈕無法使用，請檢查是否已儲存資料、名字有沒有重複、報名是否截止，以及剩下的位置是否只收治療。\n\n\u003cdetails>\u003csummary>查看我的資料截圖\u003c/summary>\n\u003cimg loading=\"lazy\" alt=\"儲存名稱和常用職業\" src=\"https://itzseir.github.io/WhereWindMeet/data/wherewindmeet-docs/2/2.png\">\n\u003c/details>\n\n### 3. 批量組隊\n\n1. 開啟「常用批量隊伍資料」，為名單命名，逐一輸入玩家名稱和職業。按「＋ 新的玩家」增加一行，填好後儲存。\n2. 在目標隊伍按「批量組隊」，套用剛才的常用名單。當天缺席的玩家可先從這次的名單移除。\n3. 核對空位、重複名稱及治療數量。按「批量加入」，逐一確認隊員是否出現在名單。需要審核的團請用「多人申請」。\n\n**換裝置時要重新設定。** 正式頁面的個人資料和常用名單保存在目前的瀏覽器，清除瀏覽資料也會移除這些設定。\n\n\u003cdetails>\u003csummary>查看常用名單截圖\u003c/summary>\n\u003cimg loading=\"lazy\" alt=\"常用批量隊伍資料\" src=\"https://itzseir.github.io/WhereWindMeet/data/wherewindmeet-docs/2/3.png\">\n\u003c/details>\n\n### 4. 隊伍說明與狀態\n\n要寫集合地點或公告，請開啟**隊伍右上角**的「⋯」，選「團類型 / 說明」，填好隊伍說明後儲存。\n\n若開團時間有變，再從同一個選單進入「隊伍狀態」，選「時間更改」，填入新時間並按「儲存狀態」。檢查原時間是否被劃掉，新時間是否正確。若整團停開，才選「取消」。受保護的隊伍可能需要團長 PIN。\n\n\u003cdetails>\u003csummary>查看隊伍設定截圖\u003c/summary>\n\u003cimg loading=\"lazy\" alt=\"編輯隊伍設定、說明與隊伍狀態\" src=\"https://itzseir.github.io/WhereWindMeet/data/wherewindmeet-docs/2/9.png\">\n\u003c/details>\n\n### 5. 隊友標籤與備註\n\n找到隊員名字旁的「⋯」，選「標籤 / 備註」。標籤用簡短文字，例如「帶路」，備註可以寫「負責帶新手找入口」。儲存後點名單上的標籤，就能查看說明。請避免寫入私人聯絡資料。\n\n\u003cdetails>\u003csummary>查看標籤設定截圖\u003c/summary>\n\u003cimg loading=\"lazy\" alt=\"隊友標籤與備註設定\" src=\"https://itzseir.github.io/WhereWindMeet/data/wherewindmeet-docs/2/8.png\">\n\u003c/details>\n\n### 6. 更改自身職業\n\n在這一團找到自己的名字，按旁邊的「⋯」→「編輯職業」，調整職業志願後儲存。確認名單旁的職業標記已更新。若變更會讓團隊缺少治療，請先與團長協調。\n\n要改日後快速報名帶入的職業，請另到「我的資料」更新常用職業。\n\n### 7. 取消自己的報名\n\n1. 核對日期、開團時間和角色名稱，再按**自己名字旁**的「⋯」→「刪除」。\n2. 確認視窗中顯示的是自己的名字，再確認刪除。回到名單檢查名字已移除，空位已釋出。\n3. 在 Discord 的副本組隊頻道標記隊伍第一位玩家，告知是哪個時段、哪個職業需要補人。\n\n**只退出自己時，請勿在「隊伍狀態」選「取消」。** 那會停止整隊的報名。\n\n## 常見問題\n\n\u003cdetails>\u003csummary>需要登入才能報名嗎？\u003c/summary>\u003cp>不用。填寫角色名稱和職業即可報名。若是天賦團或競速團，請再確認申請結果。\u003c/p>\u003c/details>\n\n\u003cdetails>\u003csummary>可以自己開團或報名多個時段嗎？\u003c/summary>\u003cp>可以。先確認時間不會重疊，盡量提早開團，讓其他人有時間看到招募。\u003c/p>\u003c/details>\n\n\u003cdetails>\u003csummary>明明還有空位，為什麼不能選輸出？\u003c/summary>\u003cp>例如五人團最低需要一名治療，前四位都無法治療，最後一格就需留給治療。若不能補位，請改選其他時段。\u003c/p>\u003c/details>\n\n\u003cdetails>\u003csummary>手機上怎麼查看名單？\u003c/summary>\u003cp>先選日期，點開對應的隊伍卡片。核對時間和人數，再從自己的名字旁操作。\u003c/p>\u003c/details>\n\n## 集合提醒\n\n請準時集合，留意遊戲好友邀請和私訊。隊伍已滿時可選其他時段或自己開團。請保持友善，本站僅協助組隊，不參與遊戲內交易或糾紛處理。\n";
+    const pveView="\u003ch2>操作速查\u003c/h2>\n\u003cp>想跟現有的團，先選日期，再看開團時間、團類型、人數和缺少的職業。手機上點一下隊伍就能展開名單。第一次參加可以直接按「立即報名」，填寫角色名稱、選職業，再按「確認」。\u003c/p>\n\u003cp>正式報名時可依意願選 1 至 2 個職業，第一個是主職業。練習場先用單一職業示範。\u003c/p>\n\u003cp>普通團和爬塔可直接報名。天賦團與競速團要等團長確認，送出申請後請查看自己在待確認名單還是正式名單。已領獎、只想幫忙時，請使用「黑工／補位報名」，不佔正式名額。\u003c/p>\n\u003ch3>1. 建立隊伍\u003c/h3>\n\u003col>\n\u003cli>選好日期，按「＋ 新增隊伍」，也可以從當天的「＋ 新增時間」開始。\u003c/li>\n\u003cli>核對日期、團隊人數、團類型、最低補師和時間。爬塔還要選起始層、結束層和難度。\u003c/li>\n\u003cli>按「新增」，在當天的清單找到新隊伍。\u003cstrong>建隊後還要報名\u003c/strong>，請按「立即報名」或「快速報名」，確認名字出現在名單裡。\u003c/li>\n\u003c/ol>\n\u003cdetails>\u003csummary>查看建隊流程截圖\u003c/summary>\n\u003cimg loading=\"lazy\" alt=\"選擇建立隊伍的入口\" src=\"https://itzseir.github.io/WhereWindMeet/data/wherewindmeet-docs/2/5.png\">\n\u003cimg loading=\"lazy\" alt=\"設定日期、時間與隊伍類型\" src=\"https://itzseir.github.io/WhereWindMeet/data/wherewindmeet-docs/2/6.png\">\n\u003cimg loading=\"lazy\" alt=\"在新隊伍中報名\" src=\"https://itzseir.github.io/WhereWindMeet/data/wherewindmeet-docs/2/7.png\">\n\u003c/details>\n\n\u003ch3>2. 快速報名\u003c/h3>\n\u003cp>打開「我的資料」，填入遊戲角色名稱，依偏好選擇常用職業並儲存。在想加入的隊伍按「快速報名」，系統會帶入已儲存的資料。看到「快速申請」時，還要等團長確認。\u003c/p>\n\u003cp>如果按鈕無法使用，請檢查是否已儲存資料、名字有沒有重複、報名是否截止，以及剩下的位置是否只收治療。\u003c/p>\n\u003cdetails>\u003csummary>查看我的資料截圖\u003c/summary>\n\u003cimg loading=\"lazy\" alt=\"儲存名稱和常用職業\" src=\"https://itzseir.github.io/WhereWindMeet/data/wherewindmeet-docs/2/2.png\">\n\u003c/details>\n\n\u003ch3>3. 批量組隊\u003c/h3>\n\u003col>\n\u003cli>開啟「常用批量隊伍資料」，為名單命名，逐一輸入玩家名稱和職業。按「＋ 新的玩家」增加一行，填好後儲存。\u003c/li>\n\u003cli>在目標隊伍按「批量組隊」，套用剛才的常用名單。當天缺席的玩家可先從這次的名單移除。\u003c/li>\n\u003cli>核對空位、重複名稱及治療數量。按「批量加入」，逐一確認隊員是否出現在名單。需要審核的團請用「多人申請」。\u003c/li>\n\u003c/ol>\n\u003cp>\u003cstrong>換裝置時要重新設定。\u003c/strong> 正式頁面的個人資料和常用名單保存在目前的瀏覽器，清除瀏覽資料也會移除這些設定。\u003c/p>\n\u003cdetails>\u003csummary>查看常用名單截圖\u003c/summary>\n\u003cimg loading=\"lazy\" alt=\"常用批量隊伍資料\" src=\"https://itzseir.github.io/WhereWindMeet/data/wherewindmeet-docs/2/3.png\">\n\u003c/details>\n\n\u003ch3>4. 隊伍說明與狀態\u003c/h3>\n\u003cp>要寫集合地點或公告，請開啟\u003cstrong>隊伍右上角\u003c/strong>的「⋯」，選「團類型 / 說明」，填好隊伍說明後儲存。\u003c/p>\n\u003cp>若開團時間有變，再從同一個選單進入「隊伍狀態」，選「時間更改」，填入新時間並按「儲存狀態」。檢查原時間是否被劃掉，新時間是否正確。若整團停開，才選「取消」。受保護的隊伍可能需要團長 PIN。\u003c/p>\n\u003cdetails>\u003csummary>查看隊伍設定截圖\u003c/summary>\n\u003cimg loading=\"lazy\" alt=\"編輯隊伍設定、說明與隊伍狀態\" src=\"https://itzseir.github.io/WhereWindMeet/data/wherewindmeet-docs/2/9.png\">\n\u003c/details>\n\n\u003ch3>5. 隊友標籤與備註\u003c/h3>\n\u003cp>找到隊員名字旁的「⋯」，選「標籤 / 備註」。標籤用簡短文字，例如「帶路」，備註可以寫「負責帶新手找入口」。儲存後點名單上的標籤，就能查看說明。請避免寫入私人聯絡資料。\u003c/p>\n\u003cdetails>\u003csummary>查看標籤設定截圖\u003c/summary>\n\u003cimg loading=\"lazy\" alt=\"隊友標籤與備註設定\" src=\"https://itzseir.github.io/WhereWindMeet/data/wherewindmeet-docs/2/8.png\">\n\u003c/details>\n\n\u003ch3>6. 更改自身職業\u003c/h3>\n\u003cp>在這一團找到自己的名字，按旁邊的「⋯」→「編輯職業」，調整職業志願後儲存。確認名單旁的職業標記已更新。若變更會讓團隊缺少治療，請先與團長協調。\u003c/p>\n\u003cp>要改日後快速報名帶入的職業，請另到「我的資料」更新常用職業。\u003c/p>\n\u003ch3>7. 取消自己的報名\u003c/h3>\n\u003col>\n\u003cli>核對日期、開團時間和角色名稱，再按\u003cstrong>自己名字旁\u003c/strong>的「⋯」→「刪除」。\u003c/li>\n\u003cli>確認視窗中顯示的是自己的名字，再確認刪除。回到名單檢查名字已移除，空位已釋出。\u003c/li>\n\u003cli>在 Discord 的副本組隊頻道標記隊伍第一位玩家，告知是哪個時段、哪個職業需要補人。\u003c/li>\n\u003c/ol>\n\u003cp>\u003cstrong>只退出自己時，請勿在「隊伍狀態」選「取消」。\u003c/strong> 那會停止整隊的報名。\u003c/p>\n\u003ch2>常見問題\u003c/h2>\n\u003cdetails>\u003csummary>需要登入才能報名嗎？\u003c/summary>\u003cp>不用。填寫角色名稱和職業即可報名。若是天賦團或競速團，請再確認申請結果。\u003c/p>\u003c/details>\n\n\u003cdetails>\u003csummary>可以自己開團或報名多個時段嗎？\u003c/summary>\u003cp>可以。先確認時間不會重疊，盡量提早開團，讓其他人有時間看到招募。\u003c/p>\u003c/details>\n\n\u003cdetails>\u003csummary>明明還有空位，為什麼不能選輸出？\u003c/summary>\u003cp>例如五人團最低需要一名治療，前四位都無法治療，最後一格就需留給治療。若不能補位，請改選其他時段。\u003c/p>\u003c/details>\n\n\u003cdetails>\u003csummary>手機上怎麼查看名單？\u003c/summary>\u003cp>先選日期，點開對應的隊伍卡片。核對時間和人數，再從自己的名字旁操作。\u003c/p>\u003c/details>\n\n\u003ch2>集合提醒\u003c/h2>\n\u003cp>請準時集合，留意遊戲好友邀請和私訊。隊伍已滿時可選其他時段或自己開團。請保持友善，本站僅協助組隊，不參與遊戲內交易或糾紛處理。\u003c/p>\n";
+    const practiceLink=document.getElementById('toPractice');
+    const isDrawer=()=>innerWidth<=760||(innerWidth<=1340 && innerWidth>=769 && document.documentElement.dataset.navLayout==='left');
+    async function localManual(offline){
+      state.files=[{name:pveName,type:'file'}];
+      state.documents.set(pveName,pveArticle);
+      const {body,meta}=parseFrontMatter(pveArticle,pveName);
+      meta.readingMinutes=calculateReadingTime(body);
+      state.metadata.set(pveName,meta);
+      renderFileList();
+      el.statusBox.textContent=offline?'線上目錄暫時無法讀取，已開啟內建的組隊教學。':'本機預覽 · 副本組隊教學';
+      await openDocument(pveName,false);
+    }
+    practiceLink.onclick=async()=>{
+      if(!document.getElementById('teamPractice'))await openDocument(pveName,true);
+      const anchor=document.getElementById('practiceHeading');
+      if(anchor)scrollToHeading(anchor,true);
+    };
     async function loadFolder(){
+      if(location.protocol==='file:')return localManual(false);
       try{
         el.statusBox.textContent = "正在從 GitHub 讀取文件資料夾…";
 
         const response = await fetch(apiFolderUrl(), {
+          signal:typeof AbortSignal.timeout==="function"?AbortSignal.timeout(8500):undefined,
           headers: { "Accept": "application/vnd.github+json" },
           cache: "no-store"
         });
@@ -4228,22 +4311,8 @@ html.bloom #plum>.seir-credit-pill:before{display:none!important}
 
         await openDocument(firstFile.name, false);
       }catch(error){
-        console.error(error);
-
-        el.docList.innerHTML = `
-          <div class="statusBox">
-            無法載入文件列表。請檢查 owner、repo、branch 和 folder 設定。
-          </div>
-        `;
-
-        el.markdownBody.innerHTML = `
-          <div class="emptyState">
-            <strong>文件載入失敗</strong>
-            ${escapeHtml(error.message)}
-          </div>
-        `;
-
-        el.statusBox.textContent = `錯誤：${error.message}`;
+        console.warn("Using built-in practice article",error);
+        return localManual(true);
       }
     }
 
@@ -4294,7 +4363,8 @@ html.bloom #plum>.seir-credit-pill:before{display:none!important}
         return state.documents.get(file.name);
       }
 
-      const response = await fetch(file.download_url, { cache:"no-store" });
+      const response = await fetch(file.download_url, { cache:"no-store", signal:typeof AbortSignal.timeout==="function"?AbortSignal.timeout(8500):undefined }).catch(err=>{if(file.name!==pveName)throw err});
+      if(!response?.ok&&file.name===pveName){state.documents.set(file.name,pveArticle);return pveArticle;}
 
       if(!response.ok){
         throw new Error(`無法讀取 ${file.name}`);
@@ -4309,6 +4379,7 @@ html.bloom #plum>.seir-credit-pill:before{display:none!important}
       const file = state.files.find(item => item.name === filename);
       if(!file) return;
 
+      document.getElementById('teamPractice')?.dispose?.();
       state.activeFile = filename;
 
       document.querySelectorAll(".docItem").forEach(item => {
@@ -4324,6 +4395,7 @@ html.bloom #plum>.seir-credit-pill:before{display:none!important}
 
       try{
         const markdown = await fetchMarkdown(file);
+if(state.activeFile!==filename)return;
 const parsed = parseFrontMatter(markdown, file.name);
 const meta = parsed.meta;
 meta.readingMinutes = meta.readingTime && meta.readingTime !== "auto" ? Number(meta.readingTime) || calculateReadingTime(parsed.body) : calculateReadingTime(parsed.body);
@@ -4336,7 +4408,11 @@ const markdownWithoutFirstTitle = parsed.body.replace(
 );
 
 const normalizedMarkdown = normalizeLegacyMarkdownSource(markdownWithoutFirstTitle);
-if(formatDocs){
+const isPractice=meta.practice==='pve'||filename===pveName;
+if(markdown===pveArticle||(!formatDocs && isPractice)){
+ // A bundled, pre-rendered copy for local files and unavailable CDNs.
+ el.markdownBody.innerHTML=pveView;
+}else if(formatDocs){
 const rawHtml = marked.parse(normalizedMarkdown);
 
 const safeHtml = DOMPurify.sanitize(rawHtml, {
@@ -4358,7 +4434,18 @@ el.breadcrumbName.textContent = title;
 renderDocumentMetadata(meta);
 document.title = `${title}｜夢回手冊`;
 
+        el.content.classList.toggle('withPractice',isPractice);
+        el.markdownBody.classList.toggle('withPractice',isPractice);
+        practiceLink.hidden=!isPractice&&!state.files.some(f=>f.name===pveName);
+        if(isPractice){
+          const heading=document.createElement('h2'),host=document.createElement('div');
+          heading.textContent='組隊練習場';
+          host.id='teamPractice';
+          el.markdownBody.prepend(heading,host);
+          mountPve(host);
+        }
         prepareHeadings();
+        if(isPractice)el.markdownBody.firstElementChild.id='practiceHeading';
         setupInternalHeadingLinks();
         appendArticleNavigation();
         buildToc();
@@ -4585,7 +4672,7 @@ document.title = `${title}｜夢回手冊`;
     }
 
     function guideOffset(){
-      return Math.max(0,document.getElementById('floatingNav').getBoundingClientRect().bottom)+document.querySelector('.floatingTools').offsetHeight+20;
+      return Math.max(0,document.getElementById('floatingNav').getBoundingClientRect().bottom)+(innerWidth<=1100?document.querySelector('.floatingTools').offsetHeight:0)+20;
     }
     function scrollToHeading(target, updateUrl = false){
       if(!target) return;
@@ -4738,6 +4825,7 @@ document.title = `${title}｜夢回手冊`;
           const title = meta.title;
           const plain = parsed.body
             .replace(/```[\s\S]*?```/g, " ")
+            .replace(/<[^>]+>/g," ")
             .replace(/[#>*_`\[\]()!-]/g, " ")
             .replace(/\s+/g, " ");
 
@@ -4832,6 +4920,7 @@ document.title = `${title}｜夢回手冊`;
     });
 
     document.addEventListener("keydown", event => {
+      if(event.composedPath().some(el=>el?.id==="teamPractice"))return;
       if(event.key === "/" && !event.target.closest("input,textarea,[contenteditable]")){
         event.preventDefault();
         el.searchInput.focus();
@@ -4856,7 +4945,7 @@ document.title = `${title}｜夢回手冊`;
       el.sidebar.classList.remove("open");
       el.sidebarBackdrop.classList.remove("open");
       el.mobileMenuBtn.setAttribute("aria-expanded", "false");
-      el.sidebar.setAttribute("aria-hidden", String(window.innerWidth<=760));
+      el.sidebar.setAttribute("aria-hidden", String(isDrawer()));
       if(typeof syncBodyLock === "function") syncBodyLock();
     }
 
@@ -4913,7 +5002,7 @@ document.title = `${title}｜夢回手冊`;
     closeSidebar = function(){
       originalCloseSidebar();
       el.mobileMenuBtn.setAttribute("aria-expanded", "false");
-      el.sidebar.setAttribute("aria-hidden", String(window.innerWidth<=760));
+      el.sidebar.setAttribute("aria-hidden", String(isDrawer()));
       syncBodyLock();
     };
 
@@ -5094,13 +5183,262 @@ document.title = `${title}｜夢回手冊`;
     const markdownObserver = new MutationObserver(() => enhanceRenderedContentV3());
     markdownObserver.observe(el.markdownBody, { childList:true, subtree:true });
     window.addEventListener("resize",()=>{
-      if(innerWidth>760 && el.sidebar.classList.contains('open'))closeSidebar();
+      if(!isDrawer() && el.sidebar.classList.contains('open'))closeSidebar();
       if(innerWidth>1100 && v3.tocSheet.classList.contains('open'))closeMobileToc();
-      el.sidebar.setAttribute('aria-hidden',String(innerWidth<=760 && !el.sidebar.classList.contains('open')));
+      el.sidebar.setAttribute('aria-hidden',String(isDrawer() && !el.sidebar.classList.contains('open')));
     });
     updateBackToTop();
 
 
+
+function mountPve(host){
+ const measure=()=>{
+  const w=host.clientWidth;
+  for(const n of [345,545,759])host.toggleAttribute('data-max'+n,w<=n);
+  host.toggleAttribute('data-min1030',w>=1030);
+ };
+ measure();
+ const sizes=new ResizeObserver(()=>requestAnimationFrame(measure));
+ sizes.observe(host);
+ const inView=new IntersectionObserver(([v])=>{if(host.isConnected)document.body.classList.toggle('practising',v.isIntersecting)});
+ inView.observe(host);
+ host.dispose=()=>{sizes.disconnect();inView.disconnect();document.body.classList.remove('practising')};
+ host.toggleAttribute('data-no-gap',!CSS.supports('aspect-ratio','1'));
+ const root=host.attachShadow({mode:"open"});
+ const e=escapeHtml, key="wwm-docs-pve-completed-v1";
+ const lessons=[
+  ["建立隊伍","開一團明晚 21:15 的五人普通團，再把自己加進名單。","新隊伍一開始是空的。確認自己的名字出現在名單裡才算報名。"],
+  ["快速報名","這隊只差一位治療。先儲存常用職業，再用快速報名補上最後一格。","名額已滿。正式頁面會在這台裝置的瀏覽器記住你的常用資料。"],
+  ["批量組隊","和一位朋友一起加入。先存兩人名單，其中至少一人選治療。","兩人都在名單上了。正式報名前，記得移除這次缺席的朋友。"],
+  ["說明與改期","你是團長。先寫集合說明，再把原定的 20:30 改到 21:30。","原時間已劃掉。別忘了在 Discord 通知已報名的隊友。"],
+  ["隊友標籤","青禾會負責帶路。替青禾加上「帶路」標籤和備註，再點開標籤核對。","已讀取備註。同團玩家可以點標籤查看說明。"],
+  ["更改職業","這一團缺治療。把自己「小雨」的職業從輸出改成治療。","這一團的職業已更新。以後快速報名的預設值要到「我的資料」修改。"],
+  ["取消報名","小雨臨時有事。只退出自己的名額，讓其他人能繼續報名。","空位已釋出。請到 Discord 副本組隊頻道標記第一位玩家，告知時間與缺少的職業。"]
+ ];
+ const marks=['M12 5v14M5 12h14','M13 2 4 14h7l-1 8 10-13h-8z','M16 20v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2 M13 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0 M17 4q6 3 0 6 M18 14q4 1 4 6','M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0 M12 7v5l4 2','M3 4v7l10 10 8-8L11 3H3zM7 7h.1','M3 7h17l-4-4M21 17H4l4 4','M10 3H4v18h6M10 12h12l-5-5m5 5-5 5'];
+ const icon=d=>'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="'+d+'"/></svg>';
+ const check=icon('M4 12l5 5L20 6'),arrow=icon('M4 12h16l-6-6m6 6-6 6'),reset=icon('M4 10a8 8 0 1 1 1 7M4 4v6h6');
+ const roles=['輸出','治療','承傷','增益'];
+ let done=new Set(),id,s;
+ try{done=new Set(JSON.parse(localStorage.getItem(key)||'[]').filter(x=>Number.isInteger(x)&&lessons[x]))}catch(_){}
+ const q=x=>root.querySelector(x);
+ const b=(action,label,c='',aria='')=>'<button type="button" data-act="'+action+'" class="'+c+'"'+(aria?' aria-label="'+e(aria)+'"':'')+'>'+label+'</button>';
+ const opts=(arr,v)=>arr.map(a=>'<option'+(a===v?' selected':'')+'>'+e(a)+'</option>').join('');
+ const field=(name,title,arr,v,placeholder='')=>'<label>'+title+(arr?'<select name="'+name+'">'+opts(arr,v)+'</select>':'<input maxlength="40" autocomplete="off" name="'+name+'" value="'+e(v||'')+'" placeholder="'+e(placeholder)+'">')+'</label>';
+ const player=(n,r)=>[n,r];
+ function start(i,jump=true){
+  id=i;
+  s={phase:'team',day:'今天',time:'20:30',step:0,people:[player('青禾','承傷'),player('雲舟','輸出'),player('北辰','增益'),player('流螢','輸出')],note:'',tag:'',memo:'',menu:'',me:'小雨'};
+  if(i===0)s.people=s.people.slice(0,2);
+  if(i===2)s.people.pop();
+  if(i===3)s.people=[player('小雨','輸出'),player('青禾','治療')];
+  if(i>=4)s.people=[player('青禾','承傷'),player('小雨','輸出'),player('雲舟',i===5?'增益':'治療')];
+  draw(jump);
+  if(jump)reveal(true);
+ }
+ function reveal(top=false){
+  const rect=(top?host:q('.stage')).getBoundingClientRect(),offset=guideOffset()+8;
+  if(top||rect.top<offset||rect.top>innerHeight*.58)window.scrollTo({top:Math.max(0,window.scrollY+rect.top-offset),behavior:'auto'});
+ }
+ function finish(){
+  s.phase='done';s.menu='';done.add(id);
+  try{localStorage.setItem(key,JSON.stringify([...done]))}catch(_){}
+  draw(true);reveal();
+ }
+ function go(phase,step=s.step){s.phase=phase;s.step=step;s.menu='';draw(true);reveal()}
+ function warn(text){
+  guide();
+  let box=q('.feedback');box.textContent=text;
+  if(box.getBoundingClientRect().bottom>innerHeight-20||box.getBoundingClientRect().top<guideOffset())box.scrollIntoView({block:'center',behavior:'auto'});
+ }
+ const tips=[
+ ['按日期旁的「＋ 新增隊伍」。','選明天、5 人、普通、21:15，再按「新增」。','按新隊伍下方的「立即報名」。','填一個練習用的名字，選職業後確認。'],
+ ['先打開「我的資料」。','名字可用小雨，常用職業選治療後儲存。','確認常用職業為治療，再按「快速報名」。'],
+ ['先開啟「常用批量隊伍資料」。','輸入名單名稱，按「＋ 新的玩家」，填兩個不同的名字和職業，記得安排治療。','按「批量組隊」，從常用名單套用你儲存的組合。','選取剛才儲存的名單，按「套用」，再按「批量加入」。'],
+ ['按時間右側的「⋯」，選「團類型 / 說明」。','輸入集合地點或注意事項，再儲存。','再開一次時間右側的「⋯」，選「隊伍狀態」。','狀態選「時間更改」，新時間選 21:30，儲存狀態。'],
+ ['按青禾旁邊的「⋯」，選「標籤 / 備註」。','填入「帶路」和一段備註，然後儲存。','點名單裡的「帶路」標籤。'],
+ ['開啟小雨旁的「⋯」，選「編輯職業」。','選治療，再按儲存。'],
+ ['按小雨名字旁的「⋯」，選「刪除」。','確認顯示的是小雨，再按「確定刪除」。']
+ ];
+ function team(){
+  const final=s.phase==='done';
+  const menu=(k,title,buttons)=>final?'':'<div class="menu">'+b('menu:'+k,'⋯','dots',title+'的操作')+(s.menu===k?'<div class="choices">'+buttons+'</div>':'')+'</div>';
+  const topClass=s.step===0||(id===1&&s.profile?.[1]!=='治療')?'primary':'soft';
+  const rows=s.people.map(([name,role],i)=>'<div class="player"><span class="r r'+roles.indexOf(role)+'">'+role+'</span><strong>'+e(name)+'</strong>'+(name===s.me?' <small>我</small>':'')+(s.tag&&name==='青禾'?b('inspect','帶路','tag'):'')+menu(String(i),name,b('editrole','編輯職業')+b('tag','標籤 / 備註')+b('delete','刪除','red'))+'</div>').join('');
+  return '<div class="panel">'+(!final&&id<=2?'<div class="tools"><b>'+s.day+'</b>'+[b('new','＋ 新增隊伍',topClass),b('profile','我的資料',topClass),b('preset','常用批量隊伍資料',topClass)][id]+'</div>':'')
+   +'<div class="head"><div class="time">'+(s.time==='21:30'?'<del>20:30</del> ':'')+s.time+'</div><small>'+s.day+' · 5 人普通團</small>'+menu('group','隊伍',b('desc','團類型 / 說明')+b('status','隊伍狀態'))+'</div>'
+   +(s.note?'<div class="note">隊伍說明　'+e(s.note)+'</div>':'')
+   +'<div class="stats"><span>'+ (s.people.some(a=>a[1]==='治療')?'治療已達標':'最低治療 1 · 缺治療')+'</span><b>'+s.people.length+' / 5</b></div><div class="bar"><i style="width:'+s.people.length*20+'%"></i></div>'
+   +'<div class="people">'+(rows||'<small>還沒有人報名，成為第一位隊員吧。</small>')+'</div>'
+   +(final&&s.memo?'<div class="note">青禾 · 帶路　'+e(s.memo)+'</div>':'')
+   +(!final&&id<=2?'<div class="actions">'+b('join','立即報名',id===0&&s.step===2?'primary':'')+b('batch','批量組隊',id===2&&s.step===2?'primary':'')+b('quick','快速報名',id===1&&s.profile?.[1]==='治療'?'primary':'')+'</div>':'')+'</div>';
+ }
+ function form(){
+  let title,inside,save='儲存';
+  const person=(n='name',r='role',v='',job='輸出',label='角色名稱')=>'<div class="cols">'+field(n,label,null,v,'請輸入暱稱')+field(r,id===1?'常用職業':'職業',roles,job)+'</div>';
+  switch(s.phase){
+   case 'new':
+    title='新增時間';save='新增';
+    inside='<div class="cols">'+field('day','日期',['今天','明天'])+field('size','團隊人數',['10 人','5 人'])+field('kind','團類型',['普通','天賦','競速','爬塔'])+field('time','時間',['20:30','21:15','21:30','22:00'])+'</div><small>練習團的最低補師為 1 位。</small>';break;
+   case 'profile':title='我的資料';inside=person('name','role',s.profile?.[0]||'小雨',s.profile?.[1]);break;
+   case 'join':title='立即報名 · 明天 21:15';inside=person('name','role','小雨');save='確認';break;
+   case 'preset':title='常用批量隊伍資料';inside=field('preset','名單名稱',null,s.preset,'例如：晚間小隊')+person('name','role',s.pair?.[0][0]||'小雨',s.pair?.[0][1],'玩家一')+'<div id="second" '+(s.pair?'':'hidden')+'>'+person('name2','role2',s.pair?.[1][0]||'知秋',s.pair?.[1][1],'玩家二')+'</div>'+(!s.pair?b('more','＋ 新的玩家','soft'):'');break;
+   case 'batch':title='批量組隊 · 剩餘 2 個空位';save='批量加入';inside='<div class="pair">'+field('list','常用批量隊伍資料',['選擇名單',s.preset])+b('apply','套用','soft')+'</div><div id="applied" class="note">尚未套用名單</div>';break;
+   case 'desc':title='團類型 / 說明';inside=field('note','隊伍說明',null,s.note,'例如：提前五分鐘在入口集合');break;
+   case 'status':title='隊伍狀態';save='儲存狀態';inside=field('status','隊伍狀態',['準時','時間更改','取消'])+'<div id="change" hidden>'+field('time','新的時間',['20:30','21:15','21:30','22:00'])+'</div>';break;
+   case 'tag':title='青禾 · 標籤 / 備註';inside=field('tag','標籤',null,s.tag,'例如：帶路')+field('memo','備註',null,s.memo,'例如：協助新手找入口');break;
+   case 'editrole':title='小雨 · 編輯職業';inside=field('role','職業志願',roles);break;
+   case 'delete':title='確定要刪除報名玩家「小雨」嗎？';inside='<p>今天 20:30 · 第 1 隊<br>只移除這一筆報名，隊伍照常開團。</p>';save='確定刪除';break;
+  }
+  return '<form class="panel"><strong class="title">'+title+'</strong>'+inside+'<div class="buttons">'+b('back','取消')+'<button type="submit" class="'+(id===6?'danger':'primary')+'">'+save+'</button></div></form>';
+ }
+ function guide(){
+  const hint=q('.stage details');
+  if(!hint)return;
+  root.querySelectorAll('.point').forEach(x=>x.classList.remove('point'));
+  if(!hint.open)return;
+  const act=a=>q('[data-act="'+a+'"]'),field=k=>q('[name="'+k+'"]');
+  let target;
+  if(s.phase==='team'){
+    const first=['new','profile','preset','menu:group','menu:0','menu:1','menu:1'];
+    const after=['join','quick','batch','menu:group','inspect'];
+    let a=s.step===2?after[id]:first[id];
+    if(id===1&&s.profile&&s.profile[1]!=='治療')a='profile';
+    if(s.menu&&a==='menu:'+s.menu)a=[null,null,null,s.note?'status':'desc','tag','editrole','delete'][id];
+    target=act(a);
+  }else{
+    const needs=(k,v)=>field(k)&&field(k).value.trim()!==v?field(k):null;
+    if(s.phase==='new')target=needs('day','明天')||needs('size','5 人')||needs('kind','普通')||needs('time','21:15');
+    if(s.phase==='profile')target=!field('name').value.trim()?field('name'):needs('role','治療');
+    if(s.phase==='join'&&!field('name').value.trim())target=field('name');
+    if(s.phase==='preset')target=!field('preset').value.trim()?field('preset'):q('#second').hidden?act('more'):field('role').value!=='治療'?needs('role2','治療'):null;
+    if(s.phase==='batch'&&!s.applied)target=field('list').selectedIndex?act('apply'):field('list');
+    if(s.phase==='desc'&&!field('note').value.trim())target=field('note');
+    if(s.phase==='status')target=needs('status','時間更改')||needs('time','21:30');
+    if(s.phase==='tag')target=needs('tag','帶路')||(!field('memo').value.trim()&&field('memo'));
+    if(s.phase==='editrole')target=needs('role','治療');
+    target=target||q('[type=submit]');
+  }
+  if(target)target.classList.add('point');
+ }
+ root.addEventListener('input',guide);
+ root.addEventListener('change',()=>requestAnimationFrame(guide));
+ function draw(focus){
+  const final=s.phase==='done',all=done.size===7;
+  root.innerHTML='<style>:host{display:block;--red:#ffb6bb;--green:#71e5cd;--accent2:#98c4ff;font:500 15px/1.65 var(--sans);color:var(--ink);text-align:left;letter-spacing:0;overflow-wrap:anywhere} :host-context([data-theme=light]){--red:#ad304a;--green:#087364;--accent2:#2c5eaa} *{box-sizing:border-box;min-width:0} [hidden]{display:none!important} button,select,input{font:inherit;border:1px solid transparent;border-radius:10px;color:var(--ink);min-height:42px;padding:8px 14px;line-height:1.5;background:var(--paper2)} button,select,summary{cursor:pointer} button{font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:background .15s,color .15s,border-color .15s} button:hover,select:hover{border-color:var(--tone)} button:active{transform:translateY(1px)} :focus-visible{outline:3px solid var(--tone);outline-offset:2px} svg{flex-shrink:0} section{background:var(--paper2);border-radius:19px;border:1px solid var(--hair)} header,.brand,.row,.current,.head,.tools,.stats,.actions,.buttons,.player,.pair,footer,.task b,.gauge{display:flex;align-items:center;gap:10px} header{padding:17px 24px;gap:16px;border-bottom:1px solid var(--hair)} .brand{font-size:1.15em;font-weight:850;margin-right:auto;white-space:nowrap} .brand svg{color:var(--tone);width:23px;height:23px} .gauge{width:24%;gap:4px} .gauge i,.bar{background:var(--hair);height:6px;border-radius:10px;flex:1} .gauge .complete,.bar i{background:var(--tone)} .count{color:var(--deep);font-size:.9em;white-space:nowrap;font-variant-numeric:tabular-nums} .workspace{display:grid;grid-template-columns:clamp(175px,23%,239px) minmax(0,1fr)} nav{padding:18px 12px;border-right:1px solid var(--hair)} nav button{width:100%;padding:12px 10px;gap:13px;justify-content:start;color:var(--dim);margin:2px 0} nav button[aria-current=step],.soft,.tag{background:var(--wash);color:var(--deep)} nav button[aria-current=step]{background:var(--paper);box-shadow:var(--cast);border-color:var(--hair)} .num{font-size:13px;display:grid;place-items:center;width:23px;letter-spacing:.02em;color:var(--cinn);font-variant-numeric:tabular-nums} .num svg{color:var(--green)} .stage{padding:18px 24px 20px} .row,.stats,.tools{justify-content:space-between} .current{font-size:1.25em;font-weight:800} .current svg{color:var(--tone);height:21px;width:21px} .link{color:var(--dim);font-size:.91em;padding:5px 6px;min-height:35px} .choose{display:none} .task{margin:7px 0 15px;color:var(--dim);font-weight:550;line-height:1.8;outline:none} .task b{color:var(--green)} .panel{margin:0;background:var(--paper);border:1px solid var(--hair);padding:20px;border-radius:15px;box-shadow:var(--cast)} .tools{border-bottom:1px solid var(--hair);padding-bottom:13px;margin-bottom:14px} .tools b{font-size:.94em;color:var(--dim)} .soft{font-size:.94em} .time{font-size:1.85em;font-weight:850;letter-spacing:-.035em;line-height:1.3} del{font-size:.62em;color:var(--dim)} small,.stats,footer{font-size:.88em;color:var(--dim)} .stats{margin:14px 0 5px} .stats b{color:var(--ink)} .bar i{display:block;height:100%;border-radius:inherit} .people,.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px} .people{margin-top:16px} .people>small{grid-column:1/-1;text-align:center;padding-block:12px} .player{background:var(--paper2);border-radius:10px;padding:6px 7px 6px 10px;gap:7px;font-size:.95em} .r,.tag{font-size:.85em;font-weight:750;flex-shrink:0;border-radius:6px} .r0{color:var(--accent2)} .r1{color:var(--pink)} .r2{color:var(--green)} .r3{color:var(--deep)} .tag{min-height:29px;padding:2px 6px} .menu{margin-left:auto;position:relative;flex-shrink:0} .dots{font-size:18px;background:transparent;color:var(--dim);width:36px;min-height:34px;padding:0 4px;letter-spacing:0;border:1px solid var(--hair)} .choices{position:absolute;top:calc(100% + 4px);right:0;background:var(--paper);border:1px solid var(--hair);z-index:5;box-shadow:0 12px 32px #090f3126;width:148px;padding:5px;border-radius:12px} .choices button{background:transparent;width:100%;justify-content:flex-start;font-size:14px;padding:9px 12px} .choices button:hover{background:var(--paper2)} .actions{margin-top:17px;gap:8px} .actions button{flex:1;padding:10px 5px;font-size:.94em} .primary{background:var(--tone);color:var(--on)} .primary:hover,.danger:hover{filter:brightness(1.09)} .danger{background:#b73350;color:white} .red,.feedback{color:var(--red)} .feedback:not(:empty){margin-top:15px} details{margin-top:12px;font-size:.95em;color:var(--dim)} summary{padding:5px 0;font-weight:700;color:var(--cinn)} footer{padding:13px 24px;border-top:1px solid var(--hair)} footer svg{color:var(--cinn)} .title{display:block;font-size:1.13em} label{display:block;font-size:.93em;color:var(--dim);font-weight:650} input,select{display:block;width:100%;font-size:16px;padding:10px;margin-top:6px;background:var(--paper2);border:1px solid var(--hair)} input::placeholder{color:var(--faint)} form>*+*,.buttons,.note{margin-top:16px} form small{display:block} .buttons{justify-content:flex-end;flex-wrap:wrap} .pair{align-items:end} .pair label{flex:1} .note{padding:11px 15px;background:var(--wash);border-radius:9px;color:var(--deep)} :host([data-min1030]) section{font-size:17px} :host([data-min1030]) nav{padding:25px 17px} :host([data-min1030]) nav button{padding:14px} :host([data-min1030]) header{padding:21px 30px} :host([data-min1030]) .stage{padding-block:26px} :host([data-min1030]) .panel{padding:25px 28px} :host([data-min1030]) button{min-height:46px} :host([data-max759]) nav,:host([data-max759]) .current{display:none} :host([data-max759]) .workspace{display:block} :host([data-max759]) .choose{display:block;flex:1;max-width:260px} :host([data-max759]) .choose select{background:var(--paper);margin:0;color:var(--deep);font-weight:750} :host([data-max759]) .stage{padding:17px} :host([data-max759]) .link{flex:none} :host([data-max759]) .row{margin-bottom:12px} :host([data-max759]) header,:host([data-max759]) footer{padding:14px 18px} :host([data-max545]) .people{grid-template-columns:1fr} :host([data-max545]) .cols{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)} :host([data-max545]) .stage{padding:13px} :host([data-max545]) .panel{padding:14px} :host([data-max545]) .time{font-size:1.55em} :host([data-max545]) header,:host([data-max545]) footer{padding:13px 14px} :host([data-max545]) .brand{font-size:16px;gap:6px} :host([data-max545]) .brand svg{width:20px} :host([data-max545]) .actions{gap:5px} :host([data-max545]) .actions button{font-size:13px;padding:9px 2px} :host([data-max545]) .head,:host([data-max545]) .player{gap:7px} :host([data-max545]) .task{font-size:14px} :host([data-max545]) .gauge{gap:2px} :host([data-max545]) .choices{width:136px} :host([data-max545]) .link{padding-inline:2px;font-size:13px} :host([data-max545]) .choose select{font-size:15px} :host([data-max545]) footer{align-items:start;font-size:12px} :host([data-max545]) header{gap:8px} :host([data-max545]) .stats{margin-top:10px} :host([data-max545]) .buttons button{padding:8px 10px} :host([data-max345]) .stage{padding:10px} :host([data-max345]) .panel{padding:11px} :host([data-max345]) .brand{font-size:15px} :host([data-max345]) .cols{grid-template-columns:1fr} :host([data-max345]) .gauge{max-width:20%} :host([data-max345]) .actions{display:grid;grid-template-columns:1fr 1fr} :host([data-max345]) .actions .primary{grid-column:1/-1;grid-row:1} :host([data-max345]) .time{font-size:21px} :host([data-max345]) .head small{font-size:12px} :host([data-max345]) .choose select{font-size:14px;padding:9px 4px} :host([data-max345]) .row{gap:4px} :host([data-max345]) .link svg{display:none} :host([data-max345]) .soft{padding:8px} :host([data-max345]) .head{flex-wrap:wrap} @media(prefers-reduced-motion:reduce){*{transition:none!important}}  .tools b:only-child{display:none} .progress-note{font-size:.91em;color:var(--deep);margin:0 0 12px;border-left:3px solid var(--tone);padding-left:10px} :host([data-max545]) .tools b{font-size:.89em} :host([data-max545]) .panel{padding:12px} :host([data-max545]) .stage{padding:12px} :host([data-max345]) .panel{padding:10px} :host([data-max345]) .stage{padding:9px} :host([data-max345]) .buttons{display:grid;grid-template-columns:auto 1fr;gap:6px} :host([data-max345]) .buttons button{font-size:13px;padding-inline:4px} :host([data-max345]) .tools{flex-wrap:wrap} :host([data-max345]) .tools .soft{font-size:13px;padding-inline:5px} :host([data-max345]) .player{font-size:13px} :host([data-max345]) .head small{max-width:93px} :host([data-max345]) .gauge{display:none} :host([data-max345]) .soft{white-space:normal} :host([data-max345]) .people{margin-top:11px} :host([data-max545]) .player{min-height:44px} :host([data-max545]) .dots{min-height:38px;width:40px} :host([data-max545]) .menu{flex-shrink:0} :host([data-max545]) header{padding:12px} :host([data-max545]) .actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px} :host([data-max345]) .actions{grid-template-columns:1fr 1fr} :host([data-max345]) .actions .primary{grid-column:1/-1;grid-row:1} :host([data-max345]) .row{align-items:center} :host([data-max345]) .link{min-width:32px} :host([data-min1030]) .stage{padding:26px 34px} :host([data-min1030]) .task{margin:10px 0 18px} :host([data-min1030]) .actions{margin-top:22px} :host([data-min1030]) .people{gap:12px} :host([data-min1030]) .player{padding:9px 12px} :host([data-min1030]) .time{font-size:2em} :host([data-min1030]) .panel{padding:23px 27px} :host([data-min1030]) details{margin-top:17px} :host([data-min1030]) .head small{font-size:15px} :host([data-min1030]) .num{font-size:15px} :host([data-min1030]) nav button{min-height:57px} :host([data-min1030]) footer{padding:15px 30px} :host([data-min1030]) .stats{margin-top:17px} :host([data-min1030]) .bar{height:7px} :host([data-min1030]) .tools{margin-bottom:19px} :host([data-min1030]) .tools b{font-size:1em} :host([data-min1030]) .title{font-size:1.25em} :host([data-min1030]) form>*+*{margin-top:20px} :host([data-min1030]) .cols{gap:16px} :host([data-min1030]) input,:host([data-min1030]) select{padding:13px} :host([data-min1030]) .buttons{margin-top:22px} :host([data-min1030]) .buttons button{padding-inline:24px} :host([data-min1030]) .current svg{width:24px;height:24px} :host([data-min1030]) .link{font-size:15px} :host([data-min1030]) .gauge{max-width:210px} :host([data-min1030]) .brand{font-size:1.16em} :host([data-min1030]) .task b{font-size:18px} :host([data-min1030]) .row{margin-bottom:6px} :host([data-min1030]) .actions button{font-size:16px} :host([data-min1030]) .player .r{font-size:14px} header,.gauge,.actions{display:grid;grid-template-columns:1fr 24% auto} .gauge{width:100%;grid-template-columns:repeat(7,1fr)} .actions{grid-template-columns:repeat(3,minmax(0,1fr))} :host([data-max345]) header{grid-template-columns:1fr auto} :host([data-max545]) .gauge{width:100%;max-width:none} :host([data-no-gap]) .brand svg,:host([data-no-gap]) .current svg,:host([data-no-gap]) footer svg,:host([data-no-gap]) .num,:host([data-no-gap]) .link svg,:host([data-no-gap]) .r{margin-right:8px} :host([data-no-gap]) .head small,:host([data-no-gap]) .buttons button+button,:host([data-no-gap]) .pair button,:host([data-no-gap]) .player small,:host([data-no-gap]) .tag{margin-left:8px} :host([data-no-gap]) .choose{margin-right:7px} .point{outline:2px solid var(--tone);outline-offset:3px;box-shadow:0 0 0 6px var(--wash)} .point:focus-visible{outline-style:dashed} details[open]{padding:9px 14px;background:var(--paper);border-radius:11px} details[open] summary{padding-top:0} </style>'+ 
+   '<section aria-label="組隊練習場"><header><div class="brand">'+icon('M5 3h14v13H5zM8 21l4-5 4 5M9 7l5 3-5 3z')+'組隊練習場</div><div class="gauge">'+lessons.map((_,i)=>'<i class="'+(done.has(i)?'complete':'')+'"></i>').join('')+'</div><b class="count">'+done.size+' / 7</b></header>'+
+   '<div class="workspace"><nav aria-label="練習項目">'+lessons.map(([title],i)=>'<button type="button" data-act="step:'+i+'" aria-current="'+(id===i?'step':'false')+'"><span class="num">'+(done.has(i)?check:'0'+(i+1))+'</span>'+title+'</button>').join('')+'</nav>'+
+   '<div class="stage"><div class="row"><label class="choose"><select aria-label="選擇練習">'+opts(lessons.map(([t],i)=>(done.has(i)?'✓ ':'')+'0'+(i+1)+'  '+t),(done.has(id)?'✓ ':'')+'0'+(id+1)+'  '+lessons[id][0])+'</select></label><div class="current">'+icon(marks[id])+lessons[id][0]+'</div>'+b('retry',reset+'重練','link')+'</div>'+
+   '<div tabindex="-1" class="task" role="status">'+(final?'<b>'+check+(all?'七節都完成了！':'完成練習')+'</b> '+lessons[id][2]:lessons[id][1])+'</div>'+
+   (s.phase==='team'&&s.step===2?'<div class="progress-note">'+['隊伍已建立，接著請報名。','已儲存 '+e(s.profile?.join(' · '))+(s.profile?.[1]==='治療'?'，可以快速報名了。':'。這隊只收治療，請回「我的資料」調整。'),'名單已儲存，請從「批量組隊」套用。','說明已儲存，接著調整隊伍狀態。','標籤已儲存，點「帶路」查看。'][id]+'</div>':'')+
+   (final||s.phase==='team'?team():form())+'<div class="feedback" role="alert"></div>'+
+   (final?'<div class="buttons">'+b('read','查看說明')+b('next',all?'回到操作速查'+arrow:'下一個練習'+arrow,'primary')+'</div>':'<details><summary>顯示操作提示</summary>'+tips[id][s.step]+'</details>')+'</div></div>'+
+   '<footer>'+icon('M12 2 3 6v6q1 6 9 10 8-4 9-10V6z M8 12l3 3 5-6')+'<span>模擬操作，不會送出正式報名。只在此瀏覽器記錄完成的章節。</span></footer></section>';
+  const hint=q('.stage details');
+  if(hint){
+    hint.open=!!s.guided;
+    hint.addEventListener('toggle',()=>{if(hint.isConnected){s.guided=hint.open;guide()}});
+    guide();
+  }
+  if(focus)q('.task').focus({preventScroll:true});
+ }
+ function repeatName(x){return s.people.some(p=>p[0]===x)}
+ root.addEventListener('submit',ev=>{
+  ev.preventDefault();
+  const f=Object.fromEntries(new FormData(ev.target));
+  for(const k in f)f[k]=f[k].trim();
+  switch(s.phase){
+   case 'new':
+    if(f.day!=='明天'||f.size!=='5 人'||f.kind!=='普通'||f.time!=='21:15')return warn('再核對一次，這次要選明天、5 人、普通和 21:15。');
+    s.day=f.day;s.time=f.time;s.people=[];return go('team',2);
+   case 'join':case 'profile':
+    if(!f.name)return warn('先填入練習角色名稱。');
+    if(repeatName(f.name))return warn('這個名字已在隊伍裡，請換一個。');
+    if(id===1){s.profile=player(f.name,f.role);return go('team',2)}
+    s.me=f.name;s.people.push(player(f.name,f.role));return finish();
+   case 'preset':
+    if(!f.preset)return warn('先替這份名單取個名字。');
+    if(q('#second').hidden)return warn('按「＋ 新的玩家」把朋友也加進來。');
+    if(!f.name||!f.name2||f.name===f.name2||repeatName(f.name)||repeatName(f.name2))return warn('請填兩個不同的角色名，並避開已在隊裡的青禾、雲舟、北辰。');
+    if(![f.role,f.role2].includes('治療'))return warn('隊裡還缺一名治療，請把其中一人的職業改為治療。');
+    s.pair=[player(f.name,f.role),player(f.name2,f.role2)];s.preset=f.preset;return go('team',2);
+   case 'batch':
+    if(!s.applied)return warn('請先選取並套用常用名單。');
+    s.me=s.pair[0][0];s.people.push(...s.pair);return finish();
+   case 'desc':
+    if(!f.note)return warn('請先寫一句集合提醒。');
+    s.note=f.note;return go('team',2);
+   case 'status':
+    if(f.status==='取消')return warn('「取消」會停止整團報名。這次要改期，請選「時間更改」。');
+    if(f.status!=='時間更改'||f.time!=='21:30')return warn('請選「時間更改」，再把新時間設成 21:30。');
+    s.time=f.time;return finish();
+   case 'tag':
+    if(f.tag!=='帶路'||!f.memo)return warn('標籤請填「帶路」，並加一句讓隊友看得懂的備註。');
+    s.tag=f.tag;s.memo=f.memo;return go('team',2);
+   case 'editrole':
+    if(f.role!=='治療')return warn('隊伍還缺治療，請選擇「治療」。');
+    s.people[1][1]=f.role;return finish();
+   case 'delete':s.people.splice(1,1);return finish();
+  }
+ });
+ root.addEventListener('change',ev=>{
+  const el=ev.target;
+  if(el.closest('.choose'))return start(el.selectedIndex);
+  if(el.name==='status')q('#change').hidden=el.value!=='時間更改';
+  if(el.name==='list'){s.applied=false;q('#applied').textContent='尚未套用名單'}
+ });
+ root.addEventListener('click',ev=>{
+  const btn=ev.target.closest('[data-act]');
+  if(!btn){
+   if(s.menu&&!ev.target.closest('.choices')){s.menu='';q('.choices')?.remove();guide()}
+   return;
+  }
+  const [a,k]=btn.dataset.act.split(':');
+  if(q('.stage details'))s.guided=q('.stage details').open;
+  if(a==='step')return +k===id?reveal(true):start(+k);
+  if(a==='retry')return start(id);
+  if(a==='read'||a==='next'&&done.size===7){
+   const target=a==='read'?host.parentNode.querySelectorAll('h3')[id]:host.nextElementSibling;
+   if(target)return scrollToHeading(target,true);
+   return;
+  }
+  if(a==='next')return start(Array.from({length:7},(_,i)=>(id+i+1)%7).find(i=>!done.has(i)));
+  if(a==='menu'){
+   s.menu=s.menu===k?'':k;draw(false);if(!s.menu)q('[data-act="menu:'+k+'"]').focus({preventScroll:true});
+   const open=q('.choices');
+   if(open){open.firstElementChild.focus({preventScroll:true});if(open.getBoundingClientRect().bottom>innerHeight-10)open.scrollIntoView({block:'center'})}
+   return;
+  }
+  if(a==='back')return go('team',s.step>=2?2:0);
+  if(a==='more'){q('#second').hidden=false;btn.hidden=true;q('[name=name2]').focus();guide();return}
+  if(a==='apply'){
+   if(!q('[name=list]').selectedIndex)return warn('先從選單選擇剛才儲存的名單。');
+   s.applied=true;q('.feedback').textContent='';q('#applied').textContent=s.pair.map(p=>p.join(' · ')).join('　／　');guide();return;
+  }
+  if(s.phase==='done')return;
+  if(['new','profile','preset'][id]===a)return go(a,1);
+  if(a==='join'&&id===0&&s.step===2)return go(a,3);
+  if(a==='quick'&&id===1&&s.profile){
+   if(s.profile[1]!=='治療')return warn('最後一格要留給治療。到「我的資料」把常用職業改成治療，再快速報名。');
+   s.me=s.profile[0];s.people.push(s.profile);return finish();
+  }
+  if(a==='batch'&&id===2&&s.pair){s.applied=false;return go(a,3)}
+  if(id===3&&a==='desc')return go(a,1);
+  if(id===3&&a==='status'&&s.note)return go(a,3);
+  if(a==='inspect'&&id===4)return finish();
+  if(id===4&&a==='tag'&&s.menu==='0')return go(a,1);
+  if(id===5&&a==='editrole'&&s.menu==='1')return go(a,1);
+  if(id===6&&a==='delete'&&s.menu==='1')return go(a,1);
+  const wrong=s.menu;s.menu='';draw(false);
+  warn(id===6&&wrong==='group'?'隊伍狀態會影響整團。請從小雨名字旁的「⋯」退出。':tips[id][s.step]);
+ });
+ root.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&s.menu){const k=s.menu;s.menu='';draw(false);q('[data-act="menu:'+k+'"]').focus()}});
+ host.parentNode.querySelectorAll('h3').forEach((h,i)=>{
+   if(!lessons[i])return;
+   const btn=document.createElement('button');btn.type='button';btn.textContent='練習這一節';btn.className='labLink';btn.onclick=()=>start(i);h.after(btn);
+ });
+ start(0,false);
+}
 
     loadFolder();
   </script>
