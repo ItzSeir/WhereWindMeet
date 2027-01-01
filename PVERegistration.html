@@ -1,6 +1,6 @@
 <!doctype html><html class="bloom" lang="zh-Hant"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none';connect-src 'none';img-src data:;font-src data:;style-src 'unsafe-inline';script-src 'unsafe-inline';form-action 'none';base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';connect-src 'self' https://itzseir.github.io/WhereWindMeet/data/announcement.json;img-src data:;font-src data:;style-src 'unsafe-inline';script-src 'unsafe-inline';form-action 'none';base-uri 'none'">
 <title>夢回花深處｜副本報名紀錄</title>
 <script>(()=>{
  const root=document.documentElement;
@@ -817,6 +817,65 @@ html.bloom #plum>.seir-credit-pill:before{display:none!important}
  html.bloom body#plum[data-site-page]>.seir-credit-pill{right:12px!important;bottom:calc(12px + env(safe-area-inset-bottom,0px))!important;font-size:11px!important;padding:4px 10px!important;min-height:27px!important}
  html.bloom body#plum[data-site-page=PVERegistration]>.seir-credit-pill{bottom:calc(83px + env(safe-area-inset-bottom,0px))!important}
 }
+</style><style id="guild-announcement-style">#plum #siteAnnouncement[hidden],#plum #siteAnnouncement [hidden],#guildNotice:not([open]){display:none!important}
+#plum #siteAnnouncement .dispatch{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;column-gap:22px;padding:17px 22px;border:1px solid var(--hair);border-radius:var(--radius);background:linear-gradient(110deg,var(--wash) 0,transparent 35%),var(--paper);color:var(--ink);box-shadow:var(--cast);font-family:var(--sans)}
+#plum #siteAnnouncement svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.85;flex:none}
+#plum .noticeMark,#plum .noticeLine,#plum .noticeControls,#plum .noticeTools{display:flex;align-items:center;min-width:0}
+#plum #siteAnnouncement .noticeMark{color:var(--deep);font-size:15px;letter-spacing:.04em;white-space:nowrap;padding-right:21px;border-right:1px solid var(--hair);min-height:40px}
+#plum #siteAnnouncement .noticeMark svg{width:23px;height:23px;stroke-width:1.65;margin-right:10px;transform:rotate(-9deg)}
+#plum .noticeBody{grid-column:2;min-width:0}
+#plum .noticeTag{background:var(--wash);color:var(--deep);font-size:12px;line-height:1.5;padding:3px 10px;border-radius:20px;font-weight:750;margin-right:10px;max-width:32%;flex:none}
+#plum .noticeLine h2,#plum .noticeTag,#plum .noticeBody p,#plum .noticeTools time{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#plum .noticeLine h2{font:800 17px/1.5 var(--sans);color:var(--ink);margin:0;letter-spacing:.02em}
+#plum .noticeBody p{font:500 14px/1.6 var(--sans);color:var(--dim);margin:3px 0 0}
+#plum .noticeTools{grid-column:3;flex-direction:column;justify-content:center}
+#plum .noticeTools time{font:600 12px/1.6 var(--sans);color:var(--faint);max-width:180px}
+#plum .noticeCount{font:700 13px/1.3 var(--sans);color:var(--dim);font-variant-numeric:tabular-nums;padding:0 7px}
+#plum #siteAnnouncement .dispatch button,#plum #guildNotice button{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;box-sizing:border-box;padding:0;cursor:pointer;color:var(--dim);border-radius:50%;border:none!important;background:none;box-shadow:none;transition:background .2s,color .2s}
+#plum #siteAnnouncement .dispatch .noticeRead{grid-column:4;width:auto;height:38px;padding:0 16px;color:var(--deep);font:750 14px var(--sans);border-radius:30px;background:var(--wash);white-space:nowrap}
+#plum #siteAnnouncement .noticeRead svg{width:16px;height:16px;margin-left:6px}
+#plum #siteAnnouncement .dispatch button:hover,#plum #guildNotice button:hover{background:var(--tone);color:var(--on)}
+#plum #guildNotice{position:fixed;box-sizing:border-box;top:0;bottom:0;margin:auto;width:min(570px,92vw);max-height:80vh;overflow:auto;background:var(--paper);color:var(--ink);padding:clamp(22px,3vw,36px);border-radius:22px;border:1px solid var(--hair);font-family:var(--sans);box-shadow:0 22px 78px #060c2140}
+#plum #guildNotice::backdrop{background:#080f25a6;backdrop-filter:blur(6px)}
+#plum #guildNotice form{float:right;margin:0 0 10px 12px}
+#plum #guildNotice button{font-size:23px;color:var(--ink);background:var(--paper2);height:37px;width:37px}
+#plum #guildNotice small{display:inline-block;padding:5px 12px;border-radius:99px;background:var(--wash);color:var(--cinn);font-weight:750}
+#plum #guildNotice h2{margin:15px 0 14px;color:var(--ink);font-size:23px;line-height:1.5;overflow-wrap:anywhere}
+#plum #guildNotice p{margin:0;white-space:pre-wrap;line-height:1.9;color:var(--dim);overflow-wrap:anywhere;font-size:16px}
+#plum #guildNotice time:not(:empty){display:block;padding-top:15px;margin-top:22px;border-top:1px solid var(--hair);color:var(--faint);font-size:13px}
+@media(max-width:960px){
+ #plum #siteAnnouncement .dispatch{grid-template-columns:auto minmax(0,1fr) auto;gap:10px 12px;padding:14px 16px}
+ #plum #siteAnnouncement .noticeMark{grid-column:1;grid-row:1;min-height:0;border:none;padding:0;font-size:13px}
+ #plum #siteAnnouncement .noticeMark svg{width:18px;height:18px;margin-right:7px}
+ #plum .noticeBody{grid-row:2;grid-column:1/-1}
+ #plum .noticeLine h2{font-size:16px}
+ #plum .noticeBody p{font-size:13px}
+ #plum .noticeTools{grid-row:1;grid-column:2;flex-direction:row;justify-content:flex-end}
+ #plum #siteAnnouncement .dispatch .noticeRead{grid-row:1;grid-column:3;height:32px;padding:0 11px;font-size:12px;background:var(--paper)}
+ #plum .noticeTools time{margin-right:7px}
+}
+@media(max-width:768px){
+ #plum #siteAnnouncement .dispatch{gap:7px;padding:11px 14px 13px}
+ #plum .noticeTools time{display:none}
+ #plum #siteAnnouncement .noticeControls button{width:29px;height:32px}
+ #plum .noticeCount{padding:0 3px;font-size:12px}
+ #plum .noticeTag{padding:3px 8px;font-size:11px;margin-right:7px}
+ #plum .noticeBody p{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+}
+@media(max-width:380px){
+ #plum #siteAnnouncement .noticeRead svg{display:none}
+ #plum #siteAnnouncement .dispatch{padding:10px 11px;gap:6px}
+ #plum #siteAnnouncement .noticeMark svg{margin-right:5px}
+ #plum #siteAnnouncement .noticeControls button{width:25px}
+ #plum #siteAnnouncement .dispatch .noticeRead{padding:0 9px}
+}
+#plum #siteAnnouncement:not([hidden]){margin-bottom:20px}
+#plum #siteAnnouncement .dispatch button,#plum #guildNotice button{min-height:0}
+#plum #guildNotice .noticeClose{float:right;margin:0 0 10px 12px}
+#plum .noticeLine h2{min-width:0}
+#plum #siteAnnouncement .noticeBody p{overflow-wrap:anywhere}
+#plum #guildNotice{overflow-wrap:anywhere;left:0;right:0;height:fit-content;margin:auto}
+@media(max-width:768px){#plum #siteAnnouncement:not([hidden]){margin-bottom:14px}}
 </style></head>
 <body id="plum" data-site-page="PVERegistration">
 <header id="floatingNav" class="mist-bar"><div class="mist-line"><a class="mist-word" href="index" aria-label="夢回花深處首頁"><svg class="b-flower" viewBox="-24 -24 48 48" aria-hidden="true"><g transform="rotate(0)"><path fill="currentColor" d="M0 -2C-17-11-7-23-2-20L0-18L2-20C8-23 16-11 0-2"/><path d="M0-4V-10" stroke="var(--paper)" stroke-width="1.2"/><circle cy="-10" r="1.4" fill="var(--paper)"/></g><g transform="rotate(72)"><path fill="currentColor" d="M0 -2C-17-11-7-23-2-20L0-18L2-20C8-23 16-11 0-2"/><path d="M0-4V-10" stroke="var(--paper)" stroke-width="1.2"/><circle cy="-10" r="1.4" fill="var(--paper)"/></g><g transform="rotate(144)"><path fill="currentColor" d="M0 -2C-17-11-7-23-2-20L0-18L2-20C8-23 16-11 0-2"/><path d="M0-4V-10" stroke="var(--paper)" stroke-width="1.2"/><circle cy="-10" r="1.4" fill="var(--paper)"/></g><g transform="rotate(216)"><path fill="currentColor" d="M0 -2C-17-11-7-23-2-20L0-18L2-20C8-23 16-11 0-2"/><path d="M0-4V-10" stroke="var(--paper)" stroke-width="1.2"/><circle cy="-10" r="1.4" fill="var(--paper)"/></g><g transform="rotate(288)"><path fill="currentColor" d="M0 -2C-17-11-7-23-2-20L0-18L2-20C8-23 16-11 0-2"/><path d="M0-4V-10" stroke="var(--paper)" stroke-width="1.2"/><circle cy="-10" r="1.4" fill="var(--paper)"/></g><circle r="3.2" fill="currentColor"/></svg><strong>夢回花深處</strong></a><nav aria-label="主要導覽" class="mist-links"><a href="index" aria-label="首頁"><span>首頁</span><b>首頁</b></a><a href="PVERegistration" aria-label="副本報名" aria-current="page"><span>副本報名</span><b>副本</b></a><a href="gallery" aria-label="江湖回憶錄"><span>江湖回憶錄</span><b>回憶錄</b></a><a href="activities" aria-label="歷屆活動"><span>歷屆活動</span><b>活動</b></a><a href="documentation" aria-label="手冊"><span>手冊</span><b>手冊</b></a></nav><div class="mist-actions"><button type="button" data-layout="left" aria-label="選擇導航列位置" title="選擇導航列位置"><svg aria-hidden="true" class="mist-left" viewBox="0 0 24 24"><path d="M4 3.5h16a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-15a1 1 0 0 1 1-1ZM9 4v16"/></svg></button><button type="button" data-night aria-label="切換顯示模式" id="themeToggleBtn"><svg aria-hidden="true" class="mist-sun" viewBox="0 0 24 24"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2m12-12 2-2"/></svg><svg aria-hidden="true" class="mist-moon" viewBox="0 0 24 24"><path d="M21 14a9.3 9.3 0 0 1-11-11 9.45 9.45 0 1 0 11 11ZM18 3v6M15 6h6"/></svg></button></div></div></header>
@@ -907,6 +966,7 @@ html.bloom #plum>.seir-credit-pill:before{display:none!important}
 })();
 </script>
 <main>
+<div id="siteAnnouncement" hidden></div>
 <section class="hero"><div><b><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg>已封存・僅供查閱</b>
 <h1>副本報名紀錄</h1><p>謝謝每一位曾經並肩作戰的夥伴。<br>建隊與報名已關閉，名單留在這裡。</p></div>
 <small>封存於 2027 年 1 月 1 日</small></section>
@@ -1063,4 +1123,76 @@ document.addEventListener('click',e=>{
 });
 update();
 })();
-</script><script>if(location.protocol==='file:'){document.querySelectorAll('a[href]').forEach(a=>{let link=a.getAttribute('href');if(/^(index|PVERegistration|gallery|activities|documentation)(?:#|$)/.test(link))a.setAttribute('href',link.replace(/^([^#]+)/,'$1.html'))})}</script></body></html>
+</script><script>if(location.protocol==='file:'){document.querySelectorAll('a[href]').forEach(a=>{let link=a.getAttribute('href');if(/^(index|PVERegistration|gallery|activities|documentation)(?:#|$)/.test(link))a.setAttribute('href',link.replace(/^([^#]+)/,'$1.html'))})}</script><script id="wwma-shared-script">(()=>{
+ const root=document.getElementById("siteAnnouncement");
+ if(!root)return;
+ root.hidden=true;
+ const url=(location.protocol==="file:"?"https://itzseir.github.io/WhereWindMeet/":"")+"data/announcement.json?t="+Date.now();
+ fetch(url,{cache:"no-store",credentials:"omit",referrerPolicy:"no-referrer"}).then(r=>{if(!r.ok)throw Error("公告讀取失敗");return r.json()}).then(data=>{
+   if(data?.enabled!==true||!Array.isArray(data.announcements))return;
+   const items=data.announcements.filter(x=>x&&typeof x==="object"&&x.enabled!==false&&(x.title||x.text||x.content||x.message));
+   if(!items.length)return;
+   root.innerHTML=`<section class="dispatch" aria-label="網站公告">
+    <div class="noticeMark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h5l11-5v15L8 14H3zM8 9v5m-4 0 1.8 6h3L7 14m15-5v5"/></svg><strong>網站公告</strong></div>
+    <div class="noticeBody">
+     <div class="noticeLine"><span class="noticeTag"></span><h2></h2></div><p></p>
+    </div>
+    <div class="noticeTools"><time></time><div class="noticeControls">
+      <button type="button" aria-label="上一則公告" class="noticePrev"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+      <span class="noticeCount"></span>
+      <button type="button" aria-label="下一則公告" class="noticeNext"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+      <button type="button" aria-label="暫停輪播" class="noticePause"></button>
+    </div></div>
+    <button type="button" class="noticeRead" aria-haspopup="dialog">看全文 <svg viewBox="0 0 24 24"><path d="M4 20 19 5M6 5h13v13"/></svg></button>
+   </section>`;
+   const dialog=document.createElement("dialog");
+   dialog.id="guildNotice";dialog.setAttribute('aria-labelledby','dispatchTitle');
+   dialog.innerHTML=`<button type="button" class="noticeClose" aria-label="關閉公告" autofocus>×</button><small></small><h2 id="dispatchTitle"></h2><p></p><time></time>`;
+   document.body.appendChild(dialog);
+   dialog.querySelector('.noticeClose').onclick=()=>dialog.close();
+   const $=s=>root.querySelector(s),card=$(".dispatch"),pause=$(".noticePause"),controls=$(".noticeControls");
+   let at=0,handle,stopped=false,over=false,focused=false;
+   const reduce=matchMedia("(prefers-reduced-motion: reduce)");
+   const paint=()=>{
+     const a=items[at],message=a.text||a.content||a.message||'';
+     $(".noticeLine h2").textContent=a.title||"重要公告";
+     $(".noticeBody p").textContent=message;$(".noticeBody p").hidden=!message;
+     $(".noticeTag").textContent=a.pill||"";$(".noticeTag").hidden=!a.pill;
+     $("time").textContent=a.updated||"";$("time").hidden=!a.updated;
+     controls.hidden=items.length===1;
+     $(".noticeTools").hidden=controls.hidden&&!a.updated;
+     $(".noticeCount").textContent=(at+1)+" / "+items.length;
+     if(!reduce.matches)$(".noticeBody").animate?.([{opacity:.6,transform:'translateY(3px)'},{opacity:1,transform:'none'}],{duration:230});
+   };
+   function schedule(){
+     clearTimeout(handle);
+     if(items.length>1&&!stopped&&!over&&!focused&&!document.hidden&&!dialog.open&&!reduce.matches)handle=setTimeout(()=>move(1),6500);
+   }
+   function move(by){at=(at+by+items.length)%items.length;paint();schedule()}
+   function pauseIcon(){
+     pause.hidden=reduce.matches;
+     pause.setAttribute('aria-label',stopped?'繼續輪播':'暫停輪播');
+     pause.innerHTML='<svg viewBox="0 0 24 24"><path d="'+(stopped?'M6 4 19 12 6 20Z':'M8 5v14M16 5v14')+'"/></svg>';
+   }
+   $(".noticePrev").onclick=()=>move(-1);$(".noticeNext").onclick=()=>move(1);
+   pause.onclick=()=>{stopped=!stopped;pauseIcon();if(!stopped){over=false;focused=false}schedule()};
+   card.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){over=true;schedule()}});
+   card.addEventListener('pointerleave',()=>{over=false;schedule()});
+   card.addEventListener('focusin',()=>{focused=true;schedule()});
+   card.addEventListener('focusout',e=>{if(!card.contains(e.relatedTarget)){focused=false;schedule()}});
+   document.addEventListener('visibilitychange',schedule);
+   reduce.addEventListener?.('change',()=>{pauseIcon();schedule()});
+   $(".noticeRead").onclick=()=>{
+     dialog.querySelector('small').textContent=items[at].pill||"網站公告";
+     dialog.querySelector("h2").textContent=$(".noticeLine h2").textContent;
+     dialog.querySelector("p").textContent=$(".noticeBody p").textContent;
+     dialog.querySelector("time").textContent=items[at].updated?'更新於 '+items[at].updated:'';
+     dialog.showModal();dialog.scrollTop=0;schedule();
+   };
+   dialog.onclick=e=>{if(e.target===dialog){const b=dialog.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)dialog.close()}};
+   dialog.onclose=()=>{over=false;schedule()};
+   pauseIcon();paint();root.hidden=false;schedule();
+ }).catch(()=>{root.hidden=true});
+})();
+</script>
+</body></html>
